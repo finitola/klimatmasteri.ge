@@ -21,7 +21,7 @@ export const businessInfo = {
 		en: 'Tbilisi and the surrounding area',
 	},
 	openingHoursText: {
-		ka: 'სამუშაო 24/7',
+		ka: 'ვმუშაობთ 24/7',
 		en: 'Open 24/7',
 	},
 	languages: [
@@ -29,7 +29,7 @@ export const businessInfo = {
 		{ code: 'en', name: 'English' },
 	],
 	description: {
-		ka: 'KlimatMasteri გთავაზობთ კონდიციონერის მონტაჟის, დიაგნოსტიკის, შეკეთებისა და ტექნიკური მომსახურების სერვისებს თბილისში და მის შემოგარენში.',
+		ka: 'KlimatMasteri გთავაზობთ კონდიციონერის მონტაჟის, დიაგნოსტიკის, შეკეთებისა და ტექნიკური მომსახურების სერვისებს თბილისსა და მის შემოგარენში.',
 		en: 'KlimatMasteri provides air-conditioner installation, diagnostics, repair, and maintenance services in Tbilisi and the surrounding area.',
 	},
 	missingPublicDetails: [

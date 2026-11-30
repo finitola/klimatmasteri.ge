@@ -92,7 +92,7 @@ export const pages: Record<PageId, PageDefinition> = {
 			en: 'KlimatMasteri — Air Conditioner Technician',
 		},
 		description: {
-			ka: '514-128-821 - კონდიციონერის ხელოსანი თბილისში. გთავაზობთ პროფესიონალურ მომსახურებას: მონტაჟი, შეკეთება (kondicioneris montaji, sheketeba). დაგვირეკეთ!',
+			ka: '514-128-821 - კონდიციონერის ხელოსანი თბილისში. გთავაზობთ პროფესიულ მომსახურებას: მონტაჟი, შეკეთება (kondicioneris montaji, sheketeba). დაგვირეკეთ!',
 			en: 'Air conditioner repair and installation. Call KlimatMasteri for professional service from qualified and certified air conditioner technicians.',
 		},
 	},
@@ -106,7 +106,7 @@ export const pages: Record<PageId, PageDefinition> = {
 	},
 	about: {
 		slug: { ka: 'chven-shesakheb-kondicioneris-khelosani-klimatmasteri', en: 'about' },
-		title: { ka: 'ჩვენ შესახებ კლიმატმასტერი | KlimatMasteri', en: 'About | KlimatMasteri' },
+		title: { ka: 'ჩვენ შესახებ — კლიმატმასტერი | KlimatMasteri', en: 'About | KlimatMasteri' },
 		description: {
 			ka: 'ჩვენ ვართ კონდიციონერის ხელოსნები, მაღალი კვალიფიკაციის მქონე სერტიფიცირებული პროფესიონალები.',
 			en: 'Meet KlimatMasteri, certified air-conditioning professionals serving Tbilisi and the surrounding area.',
@@ -119,7 +119,7 @@ export const pages: Record<PageId, PageDefinition> = {
 		},
 		title: { ka: 'საკონტაქტო ინფორმაცია | KlimatMasteri', en: 'Contact | KlimatMasteri' },
 		description: {
-			ka: 'KlimatMasteri-ის საკონტაქტო გვერდი. კონდიციონერის მომსახურება თბილისში და მის შემოგარენში. დაგვიკავშირდით ტელეფონით ან WhatsApp-ით.',
+			ka: 'KlimatMasteri-ის საკონტაქტო გვერდი. კონდიციონერის მომსახურება თბილისსა და მის შემოგარენში. დაგვიკავშირდით ტელეფონით ან WhatsApp-ით.',
 			en: 'Contact KlimatMasteri for air-conditioning services in Tbilisi and the surrounding area by phone or WhatsApp.',
 		},
 	},
@@ -133,7 +133,7 @@ export const pages: Record<PageId, PageDefinition> = {
 	},
 	works: {
 		slug: { ka: 'kondicioneris-xelosani-namushevrebi', en: 'our-work' },
-		title: { ka: 'ნამუშევრები ფოტო-გალერეა | KlimatMasteri', en: 'Our Work | KlimatMasteri' },
+		title: { ka: 'ნამუშევრები — ფოტოგალერეა | KlimatMasteri', en: 'Our Work | KlimatMasteri' },
 		description: {
 			ka: 'იხილეთ KlimatMasteri-ის ნამუშევრები: კონდიციონერის მონტაჟი, მილების გაყვანა, წმენდა, დიაგნოსტიკა, შეკეთება და სადრენაჟო პომპის ინსტალაცია.',
 			en: 'A photo gallery of work by KlimatMasteri.',
@@ -248,8 +248,8 @@ export const pages: Record<PageId, PageDefinition> = {
 	},
 	'service-water-leak': {
 		slug: { ka: 'kondicioneridan-wylis-tsvetis-problema', en: 'air-conditioner-water-leak-repair' },
-		title: { ka: 'კონდიციონერიდან წყლის წვეთის პრობლემის მოგვარება | KlimatMasteri', en: 'Air Conditioner Water Leak Repair | KlimatMasteri' },
-		description: { ka: 'კონდიციონერიდან წყლის წვეთის მიზეზის დადგენა: შიდა ბლოკის დაბინძურება, მილების იზოლაცია, სადრენაჟე სისტემა ან ძველი პლასტმასის კონსტრუქციის დეფორმაცია.', en: 'Finding the cause of an air-conditioner water leak, including indoor-unit dirt, pipe insulation, drainage issues, or deformation in an older plastic casing.' },
+		title: { ka: 'კონდიციონერიდან წყლის წვეთვის პრობლემის მოგვარება | KlimatMasteri', en: 'Air Conditioner Water Leak Repair | KlimatMasteri' },
+		description: { ka: 'კონდიციონერიდან წყლის წვეთვის მიზეზის დადგენა: შიდა ბლოკის დაბინძურება, მილების იზოლაცია, სადრენაჟე სისტემა ან ძველი პლასტმასის კონსტრუქციის დეფორმაცია.', en: 'Finding the cause of an air-conditioner water leak, including indoor-unit dirt, pipe insulation, drainage issues, or deformation in an older plastic casing.' },
 	},
 	'service-dismantling': {
 		slug: { ka: 'kondicioneris-demontaji', en: 'air-conditioner-removal' },
@@ -273,18 +273,18 @@ export const pages: Record<PageId, PageDefinition> = {
 	},
 	'service-refrigerant-check': {
 		slug: { ka: 'kondicionerze-macivaregentis-freonis-donis-shemowmeba-freonis-chasxma', en: 'air-conditioner-refrigerant-level-check-and-refill' },
-		title: { ka: 'კონდიციონერზე მაცივარაგენტის (ფრეონის) დონის შემოწმება და ფრეონის დამატება. | KlimatMasteri', en: 'Air Conditioner Refrigerant Check and Refill | KlimatMasteri' },
+		title: { ka: 'კონდიციონერზე მაცივარაგენტის (ფრეონის) დონის შემოწმება და ფრეონის დამატება | KlimatMasteri', en: 'Air Conditioner Refrigerant Check and Refill | KlimatMasteri' },
 		description: { ka: 'კონდიციონერის მაცივარაგენტის მუხტის შემოწმება და მხოლოდ საჭიროების შემთხვევაში შევსება.', en: 'Checking the air-conditioner refrigerant charge and recharging it only when needed.' },
 	},
 	'service-refrigerant-leak-repair': {
 		slug: { ka: 'kondicioneris-zhonvis-povna-da-sheketeba', en: 'air-conditioner-refrigerant-leak-detection-repair' },
-		title: { ka: 'კონდიციონერის ჟონვის პოვნა და შეკეთება | KlimatMasteri', en: 'Air Conditioner Leak Detection and Repair | KlimatMasteri' },
-		description: { ka: 'კონდიციონერის ჟონვის ადგილის მოძიება, დაზიანებული მონაკვეთის შეკეთება და სისტემის მაცივარაგენტით (ფრეონით) ზუსტი შევსება.', en: 'Locating and repairing an air-conditioner refrigerant leak, then accurately recharging the system.' },
+		title: { ka: 'კონდიციონერის გაჟონვის პოვნა და შეკეთება | KlimatMasteri', en: 'Air Conditioner Leak Detection and Repair | KlimatMasteri' },
+		description: { ka: 'კონდიციონერის გაჟონვის ადგილის მოძიება, დაზიანებული მონაკვეთის შეკეთება და სისტემის მაცივარაგენტით (ფრეონით) ზუსტი შევსება.', en: 'Locating and repairing an air-conditioner refrigerant leak, then accurately recharging the system.' },
 	},
 	'service-deep-cleaning': {
 		slug: { ka: 'kondicioneris-gatsmenda-shida-da-gare-blokebis-sigrmiseuli-tsmenda', en: 'air-conditioner-indoor-outdoor-deep-cleaning' },
 		title: { ka: 'კონდიციონერის გაწმენდა (შიდა და გარე ბლოკი)', en: 'Air Conditioner Indoor and Outdoor Unit Deep Cleaning | KlimatMasteri' },
-		description: { ka: 'კონდიციონერის შიდა და გარე ბლოკების სიღრმისეული წმენდა მოწყობილობის վիճակի გათვალისწინებით.', en: 'Deep cleaning of indoor and outdoor air-conditioner units.' },
+		description: { ka: 'კონდიციონერის შიდა და გარე ბლოკების სიღრმისეული წმენდა მოწყობილობის მდგომარეობის გათვალისწინებით.', en: 'Deep cleaning of indoor and outdoor air-conditioner units.' },
 	},
 };
 
@@ -329,13 +329,13 @@ export const pageLabels: Record<PageId, LocalizedText> = {
 	'service-installation': { ka: 'კონდიციონერის მონტაჟი', en: 'Air conditioner installation' },
 	'service-pipe-preinstallation': { ka: 'კონდიციონერის მილების წინასწარი მონტაჟი', en: 'Air conditioner pipe pre-installation' },
 	'service-drainage-system': { ka: 'კონდიციონერის სადრენაჟე სისტემის მოწყობა, პომპის ინტეგრაცია (ინსტალაცია)', en: 'Air conditioner drainage setup and pump integration' },
-	'service-water-leak': { ka: 'კონდიციონერიდან წყლის წვეთის პრობლემის მოგვარება', en: 'Air conditioner water leak repair' },
+	'service-water-leak': { ka: 'კონდიციონერიდან წყლის წვეთვის პრობლემის მოგვარება', en: 'Air conditioner water leak repair' },
 	'service-dismantling': { ka: 'კონდიციონერის დემონტაჟი', en: 'Air conditioner dismantling' },
 	'service-diagnostics': { ka: 'კონდიციონერის დეტალური დიაგნოსტიკა', en: 'Detailed air conditioner diagnostics' },
 	'service-repair': { ka: 'კონდიციონერის შეკეთება, დაზიანებული დეტალის შეცვლა', en: 'Air conditioner repair and damaged parts replacement' },
 	'service-control-board-repair': { ka: 'კონდიციონერის პლატის შეკეთება/შეცვლა', en: 'Air conditioner control board repair or replacement' },
-	'service-refrigerant-check': { ka: 'კონდიციონერზე მაცივარაგენტის (ფრეონის) დონის შემოწმება, ფრეონის ჩასხმა.', en: 'Air conditioner refrigerant level check and refill' },
-	'service-refrigerant-leak-repair': { ka: 'კონდიციონერის ჟონვის პოვნა და შეკეთება', en: 'Air conditioner leak detection and repair' },
+	'service-refrigerant-check': { ka: 'კონდიციონერზე მაცივარაგენტის (ფრეონის) დონის შემოწმება, ფრეონის ჩასხმა', en: 'Air conditioner refrigerant level check and refill' },
+	'service-refrigerant-leak-repair': { ka: 'კონდიციონერის გაჟონვის პოვნა და შეკეთება', en: 'Air conditioner leak detection and repair' },
 	'service-deep-cleaning': { ka: 'კონდიციონერის გაწმენდა - შიდა და გარე ბლოკების სიღრმისეული წმენდა', en: 'Air conditioner indoor and outdoor unit deep cleaning' },
 };
 

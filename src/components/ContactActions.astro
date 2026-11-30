@@ -11,9 +11,9 @@ const isGeorgian = locale === 'ka';
 const isSticky = variant === 'sticky';
 const phoneLabel = variant === 'home'
 	? (isGeorgian ? 'დარეკვა' : 'Call')
-	: (isGeorgian ? 'დაგვიკავშირდი' : 'Call us');
+	: (isGeorgian ? 'დაგვიკავშირდით' : 'Call us');
 const phoneAriaLabel = isSticky
-	? (isGeorgian ? 'გამოიძახე ხელოსანი: +995 514 12 88 21' : 'Call a technician: +995 514 12 88 21')
+	? (isGeorgian ? 'გამოიძახეთ ხელოსანი: +995 514 12 88 21' : 'Call a technician: +995 514 12 88 21')
 	: (isGeorgian ? `ტელეფონით დაკავშირება: +995 514 12 88 21` : 'Call: +995 514 12 88 21');
 const whatsappAriaLabel = isGeorgian ? 'WhatsApp — ახალ ჩანართში გაიხსნება' : 'WhatsApp — opens in a new tab';
 
@@ -32,7 +32,7 @@ const whatsappButtonClass = 'inline-flex min-h-14 items-center justify-center ga
 				</svg>
 			</span>
 			<span class="grid gap-0.5 text-left leading-tight">
-				<span>{isGeorgian ? 'გამოიძახე ხელოსანი' : 'Call a technician'}</span>
+				<span>{isGeorgian ? 'გამოიძახეთ ხელოსანი' : 'Call a technician'}</span>
 				<span class="font-brand text-base font-extrabold tabular-nums">+995 514 12 88 21</span>
 			</span>
 		</a>

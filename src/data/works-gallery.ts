@@ -67,7 +67,7 @@ export const workPhotos: WorkPhoto[] = [
 	{
 		image: fanMotor,
 		alt: {
-			ka: 'კონდიციონერის ვენტილატორის ძრავი',
+			ka: 'კონდიციონერის ვენტილატორის ძრავა',
 			en: 'A fan motor component from an air conditioner.',
 		},
 		caption: { ka: 'კონდიციონერის ვენტილატორის ძრავის შეცვლა', en: 'Replacing an air-conditioner fan motor' },
@@ -78,12 +78,12 @@ export const workPhotos: WorkPhoto[] = [
 			ka: 'კონდიციონერის შიდა ბლოკის რეცხვა დამცავი საფარით',
 			en: 'Washing an indoor air-conditioning unit with a protective cover.',
 		},
-		caption: { ka: 'კონდიციონერის გარეცხვა — პროფესიონალური მომსახურება', en: 'Professional air-conditioner cleaning' },
+		caption: { ka: 'კონდიციონერის გარეცხვა — პროფესიული მომსახურება', en: 'Professional air-conditioner cleaning' },
 	},
 	{
 		image: magneticStarter,
 		alt: {
-			ka: 'კონდიციონერის მაგნიტური გამშვები ელექტრო კარადაში',
+			ka: 'კონდიციონერის მაგნიტური გამშვები ელექტროკარადაში',
 			en: 'A magnetic starter inside an air-conditioning electrical cabinet.',
 		},
 		caption: { ka: 'კონდიციონერის მაგნიტური გამშვების შეცვლა', en: 'Replacing an air-conditioner magnetic starter' },
@@ -99,7 +99,7 @@ export const workPhotos: WorkPhoto[] = [
 	{
 		image: professionalPipeInstallation,
 		alt: {
-			ka: 'კონდიციონერის მილების პროფესიონალური მონტაჟი',
+			ka: 'კონდიციონერის მილების პროფესიული მონტაჟი',
 			en: 'Insulated air-conditioning pipes routed along an unfinished interior wall.',
 		},
 	},
@@ -114,10 +114,10 @@ export const workPhotos: WorkPhoto[] = [
 	{
 		image: multisplitInstallation,
 		alt: {
-			ka: 'მულტისპლიტ სისტემის გარე ბლოკების მონტაჟი შენობის ფასადზე',
+			ka: 'მულტისპლიტ-სისტემის გარე ბლოკების მონტაჟი შენობის ფასადზე',
 			en: 'Outdoor units of a multi-split system mounted on a building façade.',
 		},
-		caption: { ka: 'კონდიციონერის მონტაჟი — მულტისპლიტ სისტემა', en: 'Multi-split system installation' },
+		caption: { ka: 'კონდიციონერის მონტაჟი — მულტისპლიტ-სისტემა', en: 'Multi-split system installation' },
 	},
 	{
 		image: rooftopInstallation,
@@ -173,7 +173,7 @@ export const workPhotos: WorkPhoto[] = [
 			ka: 'კონდიციონერის სადრენაჟო ტუმბოს მონტაჟი',
 			en: 'A condensate pump installed inside an air-conditioning unit.',
 		},
-		caption: { ka: 'პომპის პროფესიონალური ინსტალაცია', en: 'Professional condensate pump installation' },
+		caption: { ka: 'პომპის პროფესიული ინსტალაცია', en: 'Professional condensate pump installation' },
 	},
 	{
 		image: professionalInstallation,
@@ -181,12 +181,12 @@ export const workPhotos: WorkPhoto[] = [
 			ka: 'კონდიციონერის გარე ბლოკის მონტაჟი სახურავზე',
 			en: 'An outdoor air-conditioning unit installed on a rooftop.',
 		},
-		caption: { ka: 'კონდიციონერის პროფესიონალური მონტაჟი', en: 'Professional air-conditioner installation' },
+		caption: { ka: 'კონდიციონერის პროფესიული მონტაჟი', en: 'Professional air-conditioner installation' },
 	},
 	{
 		image: disassembledIndoorUnit,
 		alt: {
-			ka: 'დაშლილი კედლის კონდიციონერის შიდა ბლოკი, რომელშიც საორთქლებელი და ელექტრული ნაწილები ჩანს',
+			ka: 'კედლის კონდიციონერის დაშლილი შიდა ბლოკი, რომელშიც საორთქლებელი და ელექტრული ნაწილები ჩანს',
 			en: 'A disassembled wall-mounted air conditioner with its evaporator and electrical parts exposed.',
 		},
 		caption: { ka: 'კონდიციონერის შიდა ბლოკის დაშლა', en: 'Disassembly of an indoor unit' },
@@ -234,10 +234,10 @@ export const workPhotos: WorkPhoto[] = [
 	{
 		image: removedFanMotor,
 		alt: {
-			ka: 'კონდიციონერის გარე ბლოკის ამოღებული ვენტილატორის ელექტროძრავი',
+			ka: 'კონდიციონერის გარე ბლოკის ამოღებული ვენტილატორის ელექტროძრავა',
 			en: 'A removed fan motor from an air-conditioner outdoor unit.',
 		},
-		caption: { ka: 'კონდიციონერის ვენტილატორის ძრავი', en: 'Air-conditioner fan motor' },
+		caption: { ka: 'კონდიციონერის ვენტილატორის ძრავა', en: 'Air-conditioner fan motor' },
 	},
 	{
 		image: wallPipesFirst,
@@ -258,7 +258,7 @@ export const workPhotos: WorkPhoto[] = [
 	{
 		image: indoorUnitElectrical,
 		alt: {
-			ka: 'გახსნილი კონდიციონერის შიდა ბლოკის ელექტრული კავშირები და სპილენძის მილები',
+			ka: 'კონდიციონერის გახსნილი შიდა ბლოკის ელექტრული კავშირები და სპილენძის მილები',
 			en: 'Electrical connections and copper pipes inside an opened indoor air-conditioning unit.',
 		},
 		caption: { ka: 'შიდა ბლოკის ელექტრული კავშირები', en: 'Indoor-unit electrical connections' },

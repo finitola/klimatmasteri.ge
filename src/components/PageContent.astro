@@ -85,7 +85,7 @@ const servicesIntro = locale === 'ka'
 	? 'რა სერვისებს გთავაზობთ კლიმატმასტერი?'
 	: 'What services does KlimatMasteri offer?';
 const servicesHeroIntro = locale === 'ka'
-	? 'კონდიციონერის სერვისების გვერდზე, დეტალურად გაეცნობით ინფორმაციას თითოეულ სერვისზე, რასაც კლიმატმასტერი გთავაზობთ.'
+	? 'კონდიციონერის სერვისების გვერდზე დეტალურად გაეცნობით ინფორმაციას თითოეული სერვისის შესახებ, რასაც კლიმატმასტერი გთავაზობთ.'
 	: 'On the air-conditioning services page, you can find detailed information about every service offered by KlimatMasteri.';
 const homeServiceGroups: HomeServiceGroup[] = [
 	{
@@ -104,12 +104,12 @@ const homeServiceGroups: HomeServiceGroup[] = [
 		name: { ka: 'კონდიციონერის დიაგნოსტიკა / შეკეთება', en: 'Air conditioner diagnostics / repair' },
 		services: [
 			{ pageId: 'service-diagnostics', name: { ka: 'კონდიციონერის დიაგნოსტიკა', en: 'Air conditioner diagnostics' } },
-			{ pageId: 'service-repair', name: { ka: 'კონდიციონერის შეკეთბა', en: 'Air conditioner repair' } },
-			{ pageId: 'service-water-leak', name: { ka: 'კონდიციონერიდან წყლის ჟონვის შეკეთება', en: 'Air conditioner water leak repair' } },
+			{ pageId: 'service-repair', name: { ka: 'კონდიციონერის შეკეთება', en: 'Air conditioner repair' } },
+			{ pageId: 'service-water-leak', name: { ka: 'კონდიციონერიდან წყლის გაჟონვის შეკეთება', en: 'Air conditioner water leak repair' } },
 			{ pageId: 'services', name: { ka: 'კონდიციონერის ფილტრების გაწმენდა', en: 'Air conditioner filter cleaning' } },
 			{ pageId: 'service-deep-cleaning', name: { ka: 'კონდიციონერის შიდა და გარე ბლოკების სიღრმისეული წმენდა', en: 'Air conditioner indoor and outdoor unit deep cleaning' } },
-			{ pageId: 'service-refrigerant-leak-repair', name: { ka: 'კონდიციონერიდან მაცივარაგნეტის (ფრეონის) ჟონვის პოვნა და შეკეთება', en: 'Air conditioner refrigerant (Freon) leak detection and repair' } },
-			{ pageId: 'service-refrigerant-check', name: { ka: 'კონდიციონერიზე მაცივარაგენტის (ფრეონის) დონის შემომწმება, ფრეონის ჩასხმა', en: 'Air conditioner refrigerant (Freon) level check and refill' } },
+			{ pageId: 'service-refrigerant-leak-repair', name: { ka: 'კონდიციონერიდან მაცივარაგენტის (ფრეონის) გაჟონვის პოვნა და შეკეთება', en: 'Air conditioner refrigerant (Freon) leak detection and repair' } },
+			{ pageId: 'service-refrigerant-check', name: { ka: 'კონდიციონერზე მაცივარაგენტის (ფრეონის) დონის შემოწმება, ფრეონის ჩასხმა', en: 'Air conditioner refrigerant (Freon) level check and refill' } },
 			{ pageId: 'service-repair', name: { ka: 'კონდიციონერის დაზიანებული ნაწილის შეცვლა / შეკეთება', en: 'Air conditioner damaged part replacement / repair' } },
 			{ pageId: 'service-control-board-repair', name: { ka: 'კონდიციონერის პლატის შეცვლა/შეკეთება', en: 'Air conditioner control board replacement / repair' } },
 		],
@@ -121,13 +121,13 @@ const text = locale === 'ka'
 		homeTitle: 'კონდიციონერის ხელოსანი',
 		repair: 'კონდიციონერის შეკეთება',
 		installation: 'კონდიციონერის მონტაჟი',
-		description: 'გამოიძახე კლიმატმასტერი და მიიღე პროფესიონალური მომსახურება.',
-		call: 'გამოიძახე ხელოსანი',
+		description: 'გამოიძახეთ კლიმატმასტერი და მიიღეთ პროფესიული მომსახურება.',
+		call: 'გამოიძახეთ ხელოსანი',
 		learnMore: 'დაწვრილებით ნახვა',
-		questionsCta: 'ვერ იპოვე კითხვაზე პასუხი?',
-		serviceCta: 'გჭირდება რომელიმე სერვისი?',
-		aboutCta: 'გინდა მიიღო ხარისხიანი მომსახურება?',
-		contactCta: 'გჭირდება კონდიციონერის ხელოსანი?',
+		questionsCta: 'ვერ იპოვეთ კითხვაზე პასუხი?',
+		serviceCta: 'გჭირდებათ რომელიმე სერვისი?',
+		aboutCta: 'გსურთ მიიღოთ ხარისხიანი მომსახურება?',
+		contactCta: 'გჭირდებათ კონდიციონერის ხელოსანი?',
 	}
 	: {
 		placeholder: 'Page content will be added in a later stage.',
@@ -177,7 +177,7 @@ if (isLicensingLearningPage) {
 								<h2 class="georgian-caps min-w-0 border-l-2 border-fire pl-4 text-lg font-bold leading-snug text-white sm:text-xl">{text.installation}</h2>
 							</div>
 							<h3 class="mt-5 max-w-xl text-base font-medium leading-7 text-white/75 sm:text-lg sm:leading-8">{text.description}</h3>
-							<a class="mt-4 flex min-h-11 w-fit items-center gap-3 rounded-md font-brand text-base font-extrabold tabular-nums text-white transition-colors hover:text-fire focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:text-lg" href="tel:+995514128821" aria-label={locale === 'ka' ? 'დაგვირეკე: +995 514 12 88 21' : 'Call us: +995 514 12 88 21'}>
+							<a class="mt-4 flex min-h-11 w-fit items-center gap-3 rounded-md font-brand text-base font-extrabold tabular-nums text-white transition-colors hover:text-fire focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:text-lg" href="tel:+995514128821" aria-label={locale === 'ka' ? 'დაგვირეკეთ: +995 514 12 88 21' : 'Call us: +995 514 12 88 21'}>
 								<svg class="size-5 text-fire" viewBox="0 0 24 24" fill="none" aria-hidden="true">
 									<path d="M7.2 3.8h2.1l1.1 4.3-1.7 1.7a14.2 14.2 0 0 0 5.5 5.5l1.7-1.7 4.3 1.1v2.1c0 1-.8 1.8-1.8 1.8A15.6 15.6 0 0 1 5.4 5.6c0-1 .8-1.8 1.8-1.8Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
 								</svg>
@@ -205,7 +205,7 @@ if (isLicensingLearningPage) {
 						</div>
 						<div class="flex flex-col items-center py-4 text-center sm:px-5 sm:py-5 lg:px-8">
 							<p class="text-small font-bold uppercase tracking-[0.16em] text-accent">{locale === 'ka' ? 'სამუშაო დრო' : 'Hours'}</p>
-							<p class="mt-1 text-sm font-semibold text-white">{locale === 'ka' ? 'სამუშაო 24/7' : 'Open 24/7'}</p>
+							<p class="mt-1 text-sm font-semibold text-white">{locale === 'ka' ? 'ვმუშაობთ 24/7' : 'Open 24/7'}</p>
 						</div>
 					</div>
 				</section>
@@ -240,7 +240,7 @@ if (isLicensingLearningPage) {
 					<div class="mx-auto flex max-w-shell flex-col gap-6 px-5 py-10 sm:px-8 sm:py-12 lg:flex-row lg:items-end lg:justify-between lg:px-10 lg:py-14">
 						<div>
 							<p class="text-small font-extrabold uppercase tracking-[0.18em] text-accent">{locale === 'ka' ? 'პრობლემის მოსაგვარებლად' : pageLabels.contact[locale]}</p>
-							<h2 class="georgian-caps mt-3 text-h2 font-extrabold text-white">{locale === 'ka' ? 'გამოიძახე კონდიციონერის ხელოსანი' : text.call}</h2>
+							<h2 class="georgian-caps mt-3 text-h2 font-extrabold text-white">{locale === 'ka' ? 'გამოიძახეთ კონდიციონერის ხელოსანი' : text.call}</h2>
 						</div>
 						<div class="flex w-full justify-start lg:w-auto lg:justify-end">
 							<ContactActions locale={locale} />
@@ -303,7 +303,7 @@ if (isLicensingLearningPage) {
 								</h1>
 								<div class="max-w-xl border-l-2 border-fire pl-5 sm:pl-7">
 										<h2 class="georgian-caps text-h3 font-bold text-white">{locale === 'ka' ? 'ვინ არის კლიმატმასტერი?' : 'Who is KlimatMasteri?'}</h2>
-									<p class="mt-3 text-base leading-7 text-white/80 sm:text-lg">{locale === 'ka' ? 'მაღალი კვალიფიკაციის მქონე, სერტიფიცირებული კონდიციონერის ხელოსანი, თავისი საქმის პროფესიონალი.' : 'We are certified air-conditioning technicians with a high level of professional qualification.'}</p>
+									<p class="mt-3 text-base leading-7 text-white/80 sm:text-lg">{locale === 'ka' ? 'კონდიციონერის მაღალკვალიფიციური, სერტიფიცირებული ხელოსანი, თავისი საქმის პროფესიონალი.' : 'We are certified air-conditioning technicians with a high level of professional qualification.'}</p>
 								</div>
 							</div>
 						) : isContactPage ? (
@@ -314,7 +314,7 @@ if (isLicensingLearningPage) {
 								</h1>
 								<div class="max-w-xl border-l-2 border-fire pl-5 sm:pl-7">
 									<h2 class="georgian-caps text-h3 font-bold text-white">{locale === 'ka' ? 'დაგვიკავშირდით - 514 12 88 21' : 'Contact us'}</h2>
-									<p class="mt-3 text-base leading-7 text-white/80 sm:text-lg sm:leading-8">{locale === 'ka' ? 'თუ გჭირდებათ კონდიციონერის ხელოსანი, თბილისში ან მის შემოგარენში, დაგვირეკეთ ტელეფონის ნომერზე ან მოგვწერეთ WhatsApp-ზე.' : 'For air-conditioning service in Tbilisi and the surrounding area, call us or send a message on WhatsApp.'}</p>
+									<p class="mt-3 text-base leading-7 text-white/80 sm:text-lg sm:leading-8">{locale === 'ka' ? 'თუ გჭირდებათ კონდიციონერის ხელოსანი თბილისში ან მის შემოგარენში, დაგვირეკეთ ტელეფონის ნომერზე ან მოგვწერეთ WhatsApp-ზე.' : 'For air-conditioning service in Tbilisi and the surrounding area, call us or send a message on WhatsApp.'}</p>
 								</div>
 							</div>
 						) : hasPhotoHero ? (
@@ -333,7 +333,7 @@ if (isLicensingLearningPage) {
 										locale === 'ka' ? (
 											<>
 												<h2 class="georgian-caps text-h3 font-bold text-white">HVAC/R სისტემები</h2>
-												<p class="mt-3 text-base leading-7 text-white/80 sm:text-lg sm:leading-8">აქ მოცემულია ძირითადი მეთოდები, სისტემების დიაგნოსტიკისთვი და პრობლემების აღმოსაფხვრელად.</p>
+												<p class="mt-3 text-base leading-7 text-white/80 sm:text-lg sm:leading-8">აქ მოცემულია ძირითადი მეთოდები სისტემების დიაგნოსტიკისთვისა და პრობლემების აღმოსაფხვრელად.</p>
 											</>
 										) : (
 											<p class="text-base leading-7 text-white/80 sm:text-lg sm:leading-8">{resourceEnglishPages[pageId]?.intro ?? text.placeholder}</p>
@@ -342,7 +342,7 @@ if (isLicensingLearningPage) {
 										locale === 'ka' ? (
 											<>
 												<h2 class="georgian-caps text-h3 font-bold text-white">კონდიცირების სისტემები</h2>
-												<p class="mt-3 text-base leading-7 text-white/80 sm:text-lg sm:leading-8">აქ განხილულია თითქმის ყველა სახეობის სისტემა, რომელიც გავრცელებულია საქართველოში, რასაც შეიძლება შევხვდეთ პრაქტიკაში.</p>
+												<p class="mt-3 text-base leading-7 text-white/80 sm:text-lg sm:leading-8">აქ განხილულია თითქმის ყველა სახეობის სისტემა, რომელიც გავრცელებულია საქართველოში და რასაც შეიძლება შევხვდეთ პრაქტიკაში.</p>
 											</>
 										) : (
 											<p class="text-base leading-7 text-white/80 sm:text-lg sm:leading-8">{resourceEnglishPages[pageId]?.intro ?? text.placeholder}</p>
@@ -351,7 +351,7 @@ if (isLicensingLearningPage) {
 										locale === 'ka' ? (
 											<>
 												<h2 class="georgian-caps text-h3 font-bold text-white">კონდიცირების სისტემების შემადგენელი კომპონენტები</h2>
-												<p class="mt-3 text-base leading-7 text-white/80 sm:text-lg sm:leading-8">აქ გაეცნობით კონდიცირების სისტემების მთავარ კომპონენტებს და მათ დანიშნულებას, რაც გაგიმარტივებთ პრობლემების დიაგნოსტიკას.</p>
+												<p class="mt-3 text-base leading-7 text-white/80 sm:text-lg sm:leading-8">აქ გაეცნობით კონდიცირების სისტემების მთავარ კომპონენტებსა და მათ დანიშნულებას, რაც გაგიმარტივებთ პრობლემების დიაგნოსტიკას.</p>
 											</>
 										) : (
 											<p class="text-base leading-7 text-white/80 sm:text-lg sm:leading-8">{resourceEnglishPages[pageId]?.intro ?? text.placeholder}</p>
@@ -359,8 +359,8 @@ if (isLicensingLearningPage) {
 									) : isElectricalPage ? (
 										locale === 'ka' ? (
 											<>
-												<h2 class="georgian-caps text-h3 font-bold text-white">HVAC/R ელექტრო კომპონენტები</h2>
-												<p class="mt-3 text-base leading-7 text-white/80 sm:text-lg sm:leading-8">HVAC/R სისტემები არ არის მხოლოდ მილები და ფრეონი. ელექტრონიკა პასუხისმგებელია სისტემი ეფექტურ და სინქრონულ მუშაობაზე.</p>
+												<h2 class="georgian-caps text-h3 font-bold text-white">HVAC/R ელექტროკომპონენტები</h2>
+												<p class="mt-3 text-base leading-7 text-white/80 sm:text-lg sm:leading-8">HVAC/R სისტემები არ არის მხოლოდ მილები და ფრეონი. ელექტრონიკა პასუხისმგებელია სისტემის ეფექტურ და სინქრონულ მუშაობაზე.</p>
 											</>
 										) : (
 											<p class="text-base leading-7 text-white/80 sm:text-lg sm:leading-8">{resourceEnglishPages[pageId]?.intro ?? text.placeholder}</p>
@@ -369,7 +369,7 @@ if (isLicensingLearningPage) {
 										locale === 'ka' ? (
 											<>
 												<h2 class="georgian-caps text-h3 font-bold text-white">მაცივარაგენტები (იგივე ფრეონი) - Refrigerants</h2>
-												<p class="mt-3 text-base leading-7 text-white/80 sm:text-lg sm:leading-8">მაცივარაგენტები (Refrigerants), იგივე ფრეონი, არის სპეციალური ნივთიერებები, რომლებიც გამოყენებულია კონდიცირების სისტემებში, რათა გადაიტანონ სითბო ერთ ადგილიდან მეორეზე. ისინი ცირკულირებენ აგრეგატების სისტემაში და ახდენენ სითბოს შთანთქმას და გამოყოფას.</p>
+												<p class="mt-3 text-base leading-7 text-white/80 sm:text-lg sm:leading-8">მაცივარაგენტები (Refrigerants), იგივე ფრეონი, არის სპეციალური ნივთიერებები, რომლებიც გამოყენებულია კონდიცირების სისტემებში, რათა გადაიტანონ სითბო ერთი ადგილიდან მეორეზე. ისინი ცირკულირებენ აგრეგატების სისტემაში და ახდენენ სითბოს შთანთქმასა და გამოყოფას.</p>
 											</>
 										) : (
 											<p class="text-base leading-7 text-white/80 sm:text-lg sm:leading-8">{resourceEnglishPages[pageId]?.intro ?? text.placeholder}</p>
@@ -414,7 +414,7 @@ if (isLicensingLearningPage) {
 										locale === 'ka' ? (
 											<>
 												<h2 class="georgian-caps text-h3 font-bold text-white">საინჟინრო გამოთვლები</h2>
-												<p class="mt-3 text-base leading-7 text-white/80 sm:text-lg sm:leading-8">გამოიყენეთ ჩვენი პროფესიონალური კალკულატორები სიმძლავრის, ძაბვის ვარდნის, თბოიზოლაციის და სხვა HVAC/R პარამეტრების ზუსტი გამოთვლისთვის.</p>
+												<p class="mt-3 text-base leading-7 text-white/80 sm:text-lg sm:leading-8">გამოიყენეთ ჩვენი პროფესიული კალკულატორები სიმძლავრის, ძაბვის ვარდნის, თბოიზოლაციისა და სხვა HVAC/R პარამეტრების ზუსტი გამოთვლისთვის.</p>
 												<div class="mt-5 flex items-start gap-3 rounded-xl border border-fire/20 bg-fire/5 p-4">
 													<svg class="mt-0.5 size-5 shrink-0 text-fire" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
 													<p class="text-sm leading-6 text-white/80">
@@ -434,7 +434,7 @@ if (isLicensingLearningPage) {
 									) : (
 										<>
 										<h2 class="georgian-caps text-h3 font-bold text-white">{locale === 'ka' ? 'კლიმატმასტერის პასუხები' : 'KlimatMasteri answers'}</h2>
-											<p class="mt-3 text-base leading-7 text-white/80 sm:text-lg">{locale === 'ka' ? 'FAQ გვერდზე თავი მოუყარეთ ჩვენთვის ხშირად დასმულ შეკითხვებს.' : 'We have gathered the questions we are most often asked.'}</p>
+											<p class="mt-3 text-base leading-7 text-white/80 sm:text-lg">{locale === 'ka' ? 'FAQ გვერდზე თავი მოვუყარეთ ჩვენთვის ხშირად დასმულ შეკითხვებს.' : 'We have gathered the questions we are most often asked.'}</p>
 											<p class="mt-3 text-base leading-7 text-white/80 sm:text-lg">{locale === 'ka' ? 'პასუხის სანახავად გახსენით კითხვები.' : 'Open a question to see its answer.'}</p>
 										</>
 									)}
@@ -452,7 +452,7 @@ if (isLicensingLearningPage) {
 										)}
 										<h1 class="mt-5 max-w-4xl text-h1 font-extrabold tracking-tight text-white">{page.title[locale].split(' | ')[0]}</h1>
 										{isPrivacyPage ? (
-											<p class="mt-5 max-w-3xl text-base font-bold leading-7 text-white/85">{locale === 'ka' ? 'ჩვენ პატივს ვცემთ თქვენ პერსონალურ მონაცემებს და ვალდებული ვართ დავიცვათ ის' : 'We respect your personal information and are committed to protecting it.'}</p>
+											<p class="mt-5 max-w-3xl text-base font-bold leading-7 text-white/85">{locale === 'ka' ? 'ჩვენ პატივს ვცემთ თქვენს პერსონალურ მონაცემებს და ვალდებული ვართ, დავიცვათ ისინი' : 'We respect your personal information and are committed to protecting it.'}</p>
 										) : isTermsPage ? (
 											<p class="mt-5 max-w-3xl text-base font-bold leading-7 text-white/85">{locale === 'ka' ? 'KlimatMasteri.ge-ის გამოყენებით თქვენ ეთანხმებით ქვემოთ მოცემულ პირობებს' : 'By using KlimatMasteri.ge, you agree to the terms below.'}</p>
 										) : isServiceDetail ? (
@@ -480,8 +480,8 @@ if (isLicensingLearningPage) {
 						<section class="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
 							<div class="max-w-3xl">
 								<p class="text-small font-extrabold uppercase tracking-[0.16em] text-accent">{locale === 'ka' ? 'ჩვენი გამოცდილება' : 'Our experience'}</p>
-								<p class="mt-4 text-base font-bold leading-7 text-white sm:text-lg sm:leading-8">{locale === 'ka' ? 'ჩვენ წლების განმავლობაში ვემსახურებით მომხმარებლებს თბილისსა და მის შემოგარენში, ჩვენი მიზანია შეგიქმნათ კომპორტული გარემო, თქვენთვის სასურველი კლიმატით, როგორც სახლებში ასევე კომერციულ გარემოში.' : 'We have served customers in Tbilisi and the surrounding area for years. Our goal is to create a comfortable environment with the climate you want, in both homes and commercial spaces.'}</p>
-								<p class="mt-5 text-base font-bold leading-7 text-white/80 sm:text-lg sm:leading-8">{locale === 'ka' ? 'ჩვენი სამუშაო გამოცდილება მოიცავს, როგორც სპლიტი/მულტისპლიტის კონდიცირების სისტემებს, ასევე კომერციულ სისტემებს როგროიცაა: VRV/VRF, RoofTop, Chiller, AHU და სხვა' : 'Our work experience includes split and multi-split air-conditioning systems, as well as commercial systems such as VRV/VRF, rooftop units, chillers, AHUs, and others.'}</p>
+								<p class="mt-4 text-base font-bold leading-7 text-white sm:text-lg sm:leading-8">{locale === 'ka' ? 'ჩვენ წლების განმავლობაში ვემსახურებით მომხმარებლებს თბილისსა და მის შემოგარენში. ჩვენი მიზანია, შეგიქმნათ კომფორტული გარემო თქვენთვის სასურველი კლიმატით როგორც სახლებში, ასევე კომერციულ სივრცეში.' : 'We have served customers in Tbilisi and the surrounding area for years. Our goal is to create a comfortable environment with the climate you want, in both homes and commercial spaces.'}</p>
+								<p class="mt-5 text-base font-bold leading-7 text-white/80 sm:text-lg sm:leading-8">{locale === 'ka' ? 'ჩვენი სამუშაო გამოცდილება მოიცავს როგორც სპლიტ/მულტისპლიტ კონდიცირების სისტემებს, ასევე კომერციულ სისტემებს, როგორიცაა: VRV/VRF, RoofTop, Chiller, AHU და სხვა.' : 'Our work experience includes split and multi-split air-conditioning systems, as well as commercial systems such as VRV/VRF, rooftop units, chillers, AHUs, and others.'}</p>
 							</div>
 							<div class="flex items-center border-l-2 border-fire bg-night-panel px-5 py-6 sm:px-7 sm:py-8">
 								<p class="text-base font-bold leading-7 text-white sm:text-lg sm:leading-8">{locale === 'ka' ? 'ჩვენი გუნდი მზად არის გადაჭრას ნებისმიერი სახის პრობლემა, რაც დაკავშირებულია კონდიცირების სისტემებთან.' : 'Our team is ready to solve any kind of problem related to air-conditioning systems.'}</p>
@@ -578,11 +578,11 @@ if (isLicensingLearningPage) {
 							</section>
 							<section>
 								<h2 class="georgian-caps text-h3 font-bold text-white">{locale === 'ka' ? 'პასუხისმგებლობის შეზღუდვა' : 'Limitation of liability'}</h2>
-								<p class="mt-3 text-base leading-7 text-white/75">{locale === 'ka' ? 'ჩვენ ვცდილობთ ვებსაიტზე განთავსებული ინფორმაცია იყოს ზუსტი და განახლებული, თუმცა არ ვიძლევით სრულ გარანტიას ინფორმაციის სიზუსტეზე ან უწყვეტ ხელმისაწვდომობაზე.' : 'We strive to keep the information on this website accurate and up to date, but we do not guarantee that it is fully accurate or continuously available.'}</p>
+								<p class="mt-3 text-base leading-7 text-white/75">{locale === 'ka' ? 'ჩვენ ვცდილობთ, ვებსაიტზე განთავსებული ინფორმაცია იყოს ზუსტი და განახლებული, თუმცა არ ვიძლევით სრულ გარანტიას ინფორმაციის სიზუსტეზე ან უწყვეტ ხელმისაწვდომობაზე.' : 'We strive to keep the information on this website accurate and up to date, but we do not guarantee that it is fully accurate or continuously available.'}</p>
 							</section>
 							<section>
 								<h2 class="georgian-caps text-h3 font-bold text-white">{locale === 'ka' ? 'ფასები და მომსახურება' : 'Pricing and service'}</h2>
-								<p class="mt-3 text-base leading-7 text-white/75">{locale === 'ka' ? 'სერვისების ღირებულება განისაზღვრება ინდივიდუალურად სამუშაოს მოცულობისა და პირობების მიხედვით.' : 'Service prices are determined individually, based on the scope and conditions of the work.'}</p>
+								<p class="mt-3 text-base leading-7 text-white/75">{locale === 'ka' ? 'სერვისების ღირებულება განისაზღვრება ინდივიდუალურად, სამუშაოს მოცულობისა და პირობების მიხედვით.' : 'Service prices are determined individually, based on the scope and conditions of the work.'}</p>
 							</section>
 							<section>
 								<h2 class="georgian-caps text-h3 font-bold text-white">{locale === 'ka' ? 'ინტელექტუალური საკუთრება' : 'Intellectual property'}</h2>
@@ -594,7 +594,7 @@ if (isLicensingLearningPage) {
 							</section>
 							<section>
 								<h2 class="georgian-caps text-h3 font-bold text-white">{locale === 'ka' ? 'ცვლილებები' : 'Changes'}</h2>
-								<p class="mt-3 text-base leading-7 text-white/75">{locale === 'ka' ? 'KlimatMasteri.ge იტოვებს უფლებას ნებისმიერ დროს შეცვალოს ვებსაიტის კონტენტი და მომსახურების პირობები წინასწარი შეტყობინების გარეშე.' : 'KlimatMasteri.ge reserves the right to change website content and these terms at any time without prior notice.'}</p>
+								<p class="mt-3 text-base leading-7 text-white/75">{locale === 'ka' ? 'KlimatMasteri.ge იტოვებს უფლებას, ნებისმიერ დროს შეცვალოს ვებსაიტის კონტენტი და მომსახურების პირობები წინასწარი შეტყობინების გარეშე.' : 'KlimatMasteri.ge reserves the right to change website content and these terms at any time without prior notice.'}</p>
 							</section>
 							<section>
 								<h2 class="georgian-caps text-h3 font-bold text-white">{locale === 'ka' ? 'საკონტაქტო ინფორმაცია' : 'Contact information'}</h2>
@@ -659,8 +659,8 @@ if (isLicensingLearningPage) {
 					} else if (isServicesPage || isServiceDetail) {
 						ctaPrompt = text.serviceCta;
 					} else if (isResourcePage) {
-						ctaPrompt = locale === 'ka' ? 'ჩვენი დახმარება გჭირდება?' : 'Do you need our help?';
-						ctaEyebrow = locale === 'ka' ? 'დაგვიკავშირდი' : 'Contact Us';
+						ctaPrompt = locale === 'ka' ? 'ჩვენი დახმარება გჭირდებათ?' : 'Do you need our help?';
+						ctaEyebrow = locale === 'ka' ? 'დაგვიკავშირდით' : 'Contact Us';
 					}
 
 					return <ServiceContactCta locale={locale} prompt={ctaPrompt} eyebrow={ctaEyebrow} />;

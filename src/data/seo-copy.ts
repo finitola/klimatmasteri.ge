@@ -34,7 +34,7 @@ export const seoCopy: Record<PageId, LocalizedSeoCopy> = {
 	contact: {
 		title: { ka: 'კონდიციონერის ხელოსნის კონტაქტი თბილისში | KlimatMasteri', en: 'Contact KlimatMasteri | Air-Conditioning Service in Tbilisi' },
 		description: {
-			ka: 'დაგვიკავშირდით კონდიციონერის მომსახურებისთვის თბილისში და მის შემოგარენში. დარეკეთ ან მოგვწერეთ WhatsApp-ზე; იხილეთ საკონტაქტო ინფორმაცია.',
+			ka: 'დაგვიკავშირდით კონდიციონერის მომსახურებისთვის თბილისსა და მის შემოგარენში. დარეკეთ ან მოგვწერეთ WhatsApp-ზე; იხილეთ საკონტაქტო ინფორმაცია.',
 			en: 'Contact KlimatMasteri for air-conditioning services in Tbilisi and the surrounding area. Call or message us on WhatsApp using the details below.',
 		},
 	},
@@ -170,14 +170,14 @@ export const seoCopy: Record<PageId, LocalizedSeoCopy> = {
 	'service-water-leak': {
 		title: { ka: 'კონდიციონერიდან წყლის გაჟონვის დიაგნოსტიკა | KlimatMasteri', en: 'Air-Conditioner Water Leak Diagnosis and Repair in Tbilisi' },
 		description: {
-			ka: 'კონდიციონერიდან წყლის წვეთის მიზეზებია დაბინძურება, მილების იზოლაცია ან სადრენაჟე სისტემის პრობლემა. გვერდი აღწერს შემოწმების მიმართულებებს.',
+			ka: 'კონდიციონერიდან წყლის წვეთვის მიზეზებია დაბინძურება, მილების იზოლაცია ან სადრენაჟე სისტემის პრობლემა. გვერდი აღწერს შემოწმების მიმართულებებს.',
 			en: 'Water dripping may relate to dirt, pipe insulation, drainage or casing issues. This page outlines causes to check during air-conditioner service.',
 		},
 	},
 	'service-dismantling': {
 		title: { ka: 'კონდიციონერის დემონტაჟი და ბლოკების მოხსნა | KlimatMasteri', en: 'Air-Conditioner Removal and Dismantling in Tbilisi' },
 		description: {
-			ka: 'კონდიციონერის შიდა და გარე ბლოკების მოხსნა და შესაბამისი კომუნიკაციების გათიშვა. გაეცანით დემონტაჟის სერვისის მოცულობას და სამუშაოს პირობებს.',
+			ka: 'კონდიციონერის შიდა და გარე ბლოკების მოხსნა და შესაბამისი კომუნიკაციების გათიშვა. გაეცანით დემონტაჟის სერვისის მოცულობასა და სამუშაო პირობებს.',
 			en: 'Remove indoor and outdoor air-conditioner units and disconnect unit lines. Review what the dismantling service includes before work begins.',
 		},
 	},

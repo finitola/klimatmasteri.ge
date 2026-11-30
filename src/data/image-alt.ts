@@ -96,7 +96,7 @@ export const homeHeroAlt: LocalizedAlt = {
 };
 
 export const homeSystemsAlt: LocalizedAlt = altText(
-	'შენობის სახურავზე კონდიცირების და ვენტილაციის სისტემები',
+	'შენობის სახურავზე კონდიცირებისა და ვენტილაციის სისტემები',
 	'kondicirebis sistemebi',
 );
 

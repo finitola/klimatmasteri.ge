@@ -31,7 +31,7 @@ const socialImage = await getImage({ src: socialImageSource, width: 1200, height
 const socialImageUrl = new URL(socialImage.src, businessInfo.website).href;
 const socialImageAlt = pageId === 'works'
 	? locale === 'ka' ? 'კონდიციონერის გარე ბლოკის მონტაჟი შენობის ფასადზე' : 'An outdoor air-conditioning unit mounted on a building façade'
-	: locale === 'ka' ? 'KlimatMasteri — კონდიციონერის პროფესიონალური მომსახურება' : 'KlimatMasteri — professional air-conditioning services';
+	: locale === 'ka' ? 'KlimatMasteri — კონდიციონერის პროფესიული მომსახურება' : 'KlimatMasteri — professional air-conditioning services';
 const structuredData = isNotFound ? undefined : getStructuredData(locale, pageId);
 ---
 

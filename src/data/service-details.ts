@@ -23,7 +23,7 @@ export const serviceDetails: Record<ServicePageId, ServiceDetailCopy> = {
 			en: 'A consultation with an air-conditioning technician can help you choose a system for installation or determine what service an existing system may need to operate properly.',
 		},
 		description: {
-			ka: 'კონსულტაციისას კონდიციონერის ხელოსანი დეტალურად განიხილავს თქვენი კლიმატური სისტემის საჭიროებებს. ერთად განვსაზღვრავთ, რა ტიპის მოწყობილობა შეესაბამება თქვენს ფართს, ან რა სერვისია აუცილებელი არსებული ტექნიკის გამართულად მუშაობისთვის. პროფესიონალური კონსულტაცია მოიცავს როგორც კონდიციონერის მონტაჟის დაგეგმვას, ისე გაუმართაობის შემთხვევაში — კონდიციონერის შეკეთებასთან დაკავშირებულ საკითხებს.',
+			ka: 'კონსულტაციისას კონდიციონერის ხელოსანი დეტალურად განიხილავს თქვენი კლიმატური სისტემის საჭიროებებს. ერთად განვსაზღვრავთ, რა ტიპის მოწყობილობა შეესაბამება თქვენს ფართს, ან რა სერვისია აუცილებელი არსებული ტექნიკის გამართულად მუშაობისთვის. პროფესიული კონსულტაცია მოიცავს როგორც კონდიციონერის მონტაჟის დაგეგმვას, ისე გაუმართაობის შემთხვევაში — კონდიციონერის შეკეთებასთან დაკავშირებულ საკითხებს.',
 			en: 'During a consultation, you can discuss your air-conditioning system with a technician. Together, you can consider which system may suit your needs and what service may help an existing system operate properly. The consultation covers both installation and repair.',
 		},
 		scopeTitle: { ka: 'კონსულტაციის თემები', en: 'Consultation topics' },
@@ -40,11 +40,11 @@ export const serviceDetails: Record<ServicePageId, ServiceDetailCopy> = {
 	},
 	'service-installation': {
 		intro: {
-			ka: 'პროფესიონალური კონდიციონერის მონტაჟი გულისხმობს სივრცის სწორად შერჩევას, სისტემის ტექნიკურად გამართულ დაყენებას და ბლოკების უსაფრთხო დაკავშირებას.',
+			ka: 'კონდიციონერის პროფესიული მონტაჟი გულისხმობს სივრცის სწორად შერჩევას, სისტემის ტექნიკურად გამართულ დაყენებასა და ბლოკების უსაფრთხო დაკავშირებას.',
 			en: 'Air-conditioner installation involves choosing a suitable location, installing the system correctly, and safely connecting the indoor and outdoor units.',
 		},
 		description: {
-			ka: 'კონდიციოენრის მონტაჟი იწყება შესაფერისი ადგილის შერჩევით, რადგან არასწორი ადგილის შერჩევისას ვერ მოხდება მოწყობილობის სწორი გამოყენება რაც გამოიწვევს, მისი ექსპულატაციის ვადის შემცირებას, არაეფექტურ გაგრილებას/გათბობას, გაზრდილ დენის მოხმარებას, საბოლოო ჯამში მომხმარებელის დაზარალებას. სტანდარტების დაცვით შესრულებული პროფესიონალური კონდიციონერის მონტაჟი, თავიდან აგარიდებთ ზემოთ ჩამოთვლილ პრობლემებს, თქვენი სისტემა იმუშაცვებს ხანგრძლივად და მაღალი ეფექტურობით.',
+			ka: 'კონდიციონერის მონტაჟი იწყება შესაფერისი ადგილის შერჩევით, რადგან არასწორი ადგილის შერჩევისას ვერ მოხდება მოწყობილობის სწორი გამოყენება, რაც გამოიწვევს მისი ექსპლუატაციის ვადის შემცირებას, არაეფექტურ გაგრილებას/გათბობას, გაზრდილ დენის მოხმარებასა და, საბოლოო ჯამში, მომხმარებლის დაზარალებას. სტანდარტების დაცვით შესრულებული კონდიციონერის პროფესიული მონტაჟი თავიდან აგარიდებთ ზემოჩამოთვლილ პრობლემებს და თქვენი სისტემა იმუშავებს ხანგრძლივად და მაღალი ეფექტურობით.',
 			en: 'Installation begins with choosing a suitable location. An unsuitable location can make the unit difficult to use, shorten its service life, reduce cooling and heating efficiency, increase electricity use, and lead to avoidable costs. Professional installation carried out in line with applicable standards helps prevent these problems and supports long-lasting, efficient operation.',
 		},
 		scopeTitle: { ka: 'მონტაჟის ძირითადი ეტაპები', en: 'Main installation steps' },
@@ -64,11 +64,11 @@ export const serviceDetails: Record<ServicePageId, ServiceDetailCopy> = {
 	},
 	'service-pipe-preinstallation': {
 		intro: {
-			ka: 'კონდიციონერის მილების წინასწარი მონტაჟი (დაქსელვა) გულისხმობს, საკომუნიკაციო კაბელის, კვების კაბელის, მაცივარაგენტის(ფრეონის) მილების და სადრენაჟე სისტემის წინასწარ მოწყობას, რომელიც ხორციელდება უშუალოდ რემონტამდე ან რემონტის პროცესში.',
+			ka: 'კონდიციონერის მილების წინასწარი მონტაჟი (დაქსელვა) გულისხმობს საკომუნიკაციო კაბელის, კვების კაბელის, მაცივარაგენტის (ფრეონის) მილებისა და სადრენაჟე სისტემის წინასწარ მოწყობას, რომელიც ხორციელდება უშუალოდ რემონტამდე ან რემონტის პროცესში.',
 			en: 'Air-conditioner pipe pre-installation (rough-in) involves routing the interconnecting and power cables, refrigerant (Freon) pipes, and drain line in advance. This work is carried out before or during renovation.',
 		},
 		description: {
-			ka: 'სარემონტო პროცესამდე ან უშუალოდ პროცესის დროს, კონდიციონერის ხელოსანი წინასწარ აპროექტებს შიდა და გარე ბლოკების დამაკავშირებელ კომუნიკაციებს როგორიცაა: კონდიციონერის კომუნიკაციის კაბელი, კონდიციონერის მილები, კონდიციონერის დრენაჟი, კონდიციონერის კვების კაბელი. ეს გეხმარებათ არასტანდარტულ ადგილას განათავსოთ კონდიციონერის როგორც შიდა ისე გარე ბლოკები, ასევე გეხმარებათ თავიდან აირიდოთ რემონტის შემდეგ, სანგრევი და სახვრეტი სამუშაოები, რომლებიც დამერწმუნებით დიდ მტვერთან და დისკომფორტთან არის დაკავშირებული.',
+			ka: 'სარემონტო პროცესამდე ან უშუალოდ პროცესის დროს კონდიციონერის ხელოსანი წინასწარ აპროექტებს შიდა და გარე ბლოკების დამაკავშირებელ კომუნიკაციებს, როგორიცაა: კონდიციონერის კომუნიკაციის კაბელი, კონდიციონერის მილები, კონდიციონერის დრენაჟი, კონდიციონერის კვების კაბელი. ეს გეხმარებათ არასტანდარტულ ადგილას განათავსოთ კონდიციონერის როგორც შიდა, ისე გარე ბლოკები; ასევე გეხმარებათ თავიდან აირიდოთ რემონტის შემდეგ სანგრევი და სახვრეტი სამუშაოები, რომლებიც, დამერწმუნებით, დიდ მტვერთან და დისკომფორტთან არის დაკავშირებული.',
 			en: 'Before or during renovation, the air-conditioning technician plans the connections between the indoor and outdoor units: the interconnecting cable, refrigerant pipes, drain line, and power cable. This allows the units to be placed in less conventional locations and helps avoid disruptive drilling and wall-chasing after renovation, which can create considerable dust and inconvenience.',
 		},
 		scopeTitle: { ka: 'წინასწარი მონტაჟის ეტაპები', en: 'Pre-installation steps' },
@@ -92,7 +92,7 @@ export const serviceDetails: Record<ServicePageId, ServiceDetailCopy> = {
 			en: 'An air-conditioner drainage system carries away condensate produced during operation. A pump can be installed when needed.',
 		},
 		description: {
-			ka: 'ხარისხიანი სადრენაჟე სისტემა აგარიდებთ წყლის გაჟონვასა და კედლების დაზიანებას. სერვისი მოიცავს კონდენსატის გადინების მარშრუტის შეფასებას და მოწყობას. თუ არსებული პირობები თვითდინებით გადინების საშუალებას არ იძლევა, კონდიციონერის ხელოსანი უზრუნველყოფს სპეციალური სადრენაჟე პომპის დამონტაჟებას.',
+			ka: 'ხარისხიანი სადრენაჟე სისტემა აგარიდებთ წყლის გაჟონვასა და კედლების დაზიანებას. სერვისი მოიცავს კონდენსატის გადინების მარშრუტის შეფასებასა და მოწყობას. თუ არსებული პირობები თვითდინებით გადინების საშუალებას არ იძლევა, კონდიციონერის ხელოსანი უზრუნველყოფს სპეციალური სადრენაჟე პომპის დამონტაჟებას.',
 			en: 'This service includes assessing and arranging the condensate drainage route. If the site conditions do not allow gravity drainage, a condensate pump may be needed and connected to the system.',
 		},
 		scopeTitle: { ka: 'რას მოიცავს სერვისი', en: 'Service scope' },
@@ -116,7 +116,7 @@ export const serviceDetails: Record<ServicePageId, ServiceDetailCopy> = {
 			ka: 'კონდიციონერიდან წყლის წვეთა შეიძლება გამოწვეული იყოს შიდა ბლოკის დაბინძურებით, მაცივარაგენტის მილების ცუდი იზოლაციით ან გაუმართავი სადრენაჟე სისტემით. იშვიათად, განსაკუთრებით ძველი კონდიციონერის შემთხვევაში, პლასტმასის კონსტრუქციის დეფორმაციამაც შეიძლება წყლის გადმოღვრა გამოიწვიოს. ეს იშვიათი შემთხვევაა, თუმცა რეალური.',
 			en: 'Water dripping from an air conditioner may be caused by dirt in the indoor unit, poor insulation around the refrigerant pipes, or a faulty drainage system. In rare cases, particularly with an older unit, a deformed plastic casing can also cause water to overflow.',
 		},
-		scopeTitle: { ka: 'წყლის წვეთის პრობლემის შემოწმება', en: 'Air-conditioner water leak inspection' },
+		scopeTitle: { ka: 'წყლის წვეთვის პრობლემის შემოწმება', en: 'Air-conditioner water leak inspection' },
 		scope: [
 			{ ka: 'შიდა ბლოკის დაბინძურებისა და წყლის გადმოსვლის ადგილის შემოწმება', en: 'Checking the indoor unit for dirt and locating where the water escapes' },
 			{ ka: 'მაცივარაგენტის მილების იზოლაციის მდგომარეობის დათვალიერება', en: 'Inspecting the insulation around the refrigerant pipes' },
@@ -126,38 +126,38 @@ export const serviceDetails: Record<ServicePageId, ServiceDetailCopy> = {
 		],
 		noteTitle: { ka: 'გასათვალისწინებელია', en: 'Please note' },
 		note: {
-			ka: 'წყლის წვეთის მიზეზი მხოლოდ გარეგნული დათვალიერებით ყოველთვის ვერ დგინდება და მიზეზის დასადგენად შესაძლოა შიდა ბლოკის სრული დაშლა გახდეს საჭირო. ზოგ შემთხვევაში მაცივარაგენტის გაჟონვის გამო სისტემა იყინება; ასეთ დროს საჭიროა სხვა სერვისი — გაჟონვის ადგილის მოძიება და შეკეთება, შემდეგ კი მაცივარაგენტით (ფრეონით) ზუსტი შევსება.',
+			ka: 'წყლის წვეთვის მიზეზი მხოლოდ გარეგნული დათვალიერებით ყოველთვის ვერ დგინდება და მიზეზის დასადგენად შესაძლოა შიდა ბლოკის სრული დაშლა გახდეს საჭირო. ზოგ შემთხვევაში მაცივარაგენტის გაჟონვის გამო სისტემა იყინება; ასეთ დროს საჭიროა სხვა სერვისი — გაჟონვის ადგილის მოძიება და შეკეთება, შემდეგ კი მაცივარაგენტით (ფრეონით) ზუსტი შევსება.',
 			en: 'The cause of a water leak cannot always be identified by an external inspection alone; fully dismantling the indoor unit may be necessary. In some cases, a refrigerant leak causes the system to freeze. This requires a separate service to locate and repair the leak, followed by an accurate refrigerant (Freon) recharge.',
 		},
 	},
 	'service-dismantling': {
 		intro: {
-			ka: 'კონდიციონერის დემონტაჟი მოიცავს მოწყობილობის უსაფრთხო მოხსნას და ფრეონის შენარჩუნებით სისტემის გათიშვას.',
+			ka: 'კონდიციონერის დემონტაჟი მოიცავს მოწყობილობის უსაფრთხო მოხსნასა და ფრეონის შენარჩუნებით სისტემის გათიშვას.',
 			en: 'Air-conditioner dismantling involves safely removing the unit and disconnecting the system while retaining its refrigerant (Freon).',
 		},
 		description: {
-			ka: 'სარემონტო სამუშაოების, ლოკაციის შეცვლის ან ახალი ტექნიკის შეძენის დროს აუცილებელია პროფესიონალური კონდიციონერის დემონტაჟი. ჩვენი კონდიციონერის ხელოსანი სისტემას ისე ხსნის, რომ არ დაზიანდეს მოწყობილობა და შენარჩუნდეს მაცივარაგენტი (ფრეონი), რაც სამომავლოდ ტექნიკის ხელახალი გამოყენებისა და უპრობლემო კონდიციონერის მონტაჟის საშუალებას იძლევა.',
+			ka: 'სარემონტო სამუშაოების, ლოკაციის შეცვლის ან ახალი ტექნიკის შეძენის დროს აუცილებელია კონდიციონერის პროფესიული დემონტაჟი. ჩვენი კონდიციონერის ხელოსანი სისტემას ისე ხსნის, რომ არ დაზიანდეს მოწყობილობა და შენარჩუნდეს მაცივარაგენტი (ფრეონი), რაც სამომავლოდ ტექნიკის ხელახალი გამოყენებისა და უპრობლემო კონდიციონერის მონტაჟის საშუალებას იძლევა.',
 			en: 'Professional dismantling may be needed during renovation, relocation, or when replacing equipment. The technician removes the system without damaging it and retains the refrigerant (Freon), allowing the unit to be reused after reinstallation.',
 		},
 		scopeTitle: { ka: 'დემონტაჟის ძირითადი ეტაპები', en: 'Main dismantling steps' },
 		scope: [
 			{ ka: 'ფრეონის (მაცივარაგენტის) გარე ბლოკში ტუმბვა და შენარჩუნება', en: 'Pumping the refrigerant (Freon) into the outdoor unit and retaining it' },
-			{ ka: 'კონდიციონერის შედა და გარე ბლოკების უსაფრთხო დემონტაჟი.', en: 'Safely removing the indoor and outdoor units' },
+			{ ka: 'კონდიციონერის შიდა და გარე ბლოკების უსაფრთხო დემონტაჟი', en: 'Safely removing the indoor and outdoor units' },
 			{ ka: 'მილების, კაბელებისა და სადრენაჟე შეერთებების ჰერმეტული გათიშვა', en: 'Sealing off and disconnecting the pipes, cables, and drain connections' },
 		],
 		noteTitle: { ka: 'გასათვალისწინებელია', en: 'Please note' },
 		note: {
-			ka: 'არაპროფესიონალური მოხსნისას ფრეონი იკარგება. მიანდეთ კონდიციონერის დემონტაჟი გამოცდილ სპეციალისტს.',
+			ka: 'არაპროფესიული მოხსნისას ფრეონი იკარგება. მიანდეთ კონდიციონერის დემონტაჟი გამოცდილ სპეციალისტს.',
 			en: 'Improper removal can result in refrigerant loss. Have the air conditioner dismantled by an experienced specialist.',
 		},
 	},
 	'service-diagnostics': {
 		intro: {
-			ka: 'კონდიცონერის შესაკეთებლად, აუცილებელია ზუსტი დიაგნოსტიკა, ეს გვეხმარება პრობლემის პოვნაში და მის აღმოფხვრაში, ზედმეტი ძალისხმევის გარეშე..',
+			ka: 'კონდიციონერის შესაკეთებლად აუცილებელია ზუსტი დიაგნოსტიკა. ეს გვეხმარება პრობლემის პოვნასა და აღმოფხვრაში ზედმეტი ძალისხმევის გარეშე.',
 			en: 'Accurate air-conditioner diagnostics are essential for promptly identifying the underlying fault and protecting the system.',
 		},
 		description: {
-			ka: 'თუ სისტემა ხმაურობს, არ აგრილებს ან წყალს უშვებს, პირველი და ყველაზე მნიშვნელოვანი ნაბიჯი კონდიციონერის დიაგნოსტიკაა. გამოცდილი კონდიციონერის ხელოსანი ამოწმებს მოწყობილობის მუშაობის რეჟიმებს, წნევას, ელექტრულ და მექანიკურ კომპონენტებს. სწორი და პროფესიონალური კონდიციონერის დიაგნოსტიკა გვეხმარება ზუსტად განვსაზღვროთ, რა სახის კონდიციონერის შეკეთება ესაჭიროება ტექნიკას.',
+			ka: 'თუ სისტემა ხმაურობს, არ აგრილებს ან წყალს უშვებს, პირველი და ყველაზე მნიშვნელოვანი ნაბიჯი კონდიციონერის დიაგნოსტიკაა. გამოცდილი კონდიციონერის ხელოსანი ამოწმებს მოწყობილობის მუშაობის რეჟიმებს, წნევას, ელექტრულ და მექანიკურ კომპონენტებს. სწორი და პროფესიული კონდიციონერის დიაგნოსტიკა გვეხმარება ზუსტად განვსაზღვროთ, რა სახის კონდიციონერის შეკეთება ესაჭიროება ტექნიკას.',
 			en: 'If the system is noisy, does not cool properly, or is leaking water, diagnostics are the first step. A technician checks the operating modes, pressure, and electrical and mechanical components to determine what repair may be needed.',
 		},
 		scopeTitle: { ka: 'დიაგნოსტიკის ძირითადი ეტაპები', en: 'Main diagnostic steps' },
@@ -178,12 +178,12 @@ export const serviceDetails: Record<ServicePageId, ServiceDetailCopy> = {
 			en: 'A high-quality air-conditioner repair resolves identified faults and helps extend the equipment’s service life.',
 		},
 		description: {
-			ka: 'მას შემდეგ, რაც ჩატარდება პროფესიონალური კონდიციონერის დიაგნოსტიკა და დადგინდება მიზეზი, იწყება უშუალოდ პრობლემის მოგვარება. კონდიციონერის შეკეთება შეიძლება მოიცავდეს როგორც მცირე მექანიკურ ან ელექტრულ სამუშაოებს, ისე დაზიანებული დეტალების შეკეთებას ან ახლით ჩანაცვლებას. ჩვენი კონდიციონერის ხელოსანი სამუშაოს ასრულებს უმაღლესი სტანდარტით, რათა სისტემამ კვლავ გამართულად და ენერგოეფექტურად იმუშაოს.',
+			ka: 'მას შემდეგ, რაც ჩატარდება კონდიციონერის პროფესიული დიაგნოსტიკა და დადგინდება მიზეზი, იწყება უშუალოდ პრობლემის მოგვარება. კონდიციონერის შეკეთება შეიძლება მოიცავდეს როგორც მცირე მექანიკურ ან ელექტრულ სამუშაოებს, ისე დაზიანებული დეტალების შეკეთებას ან ახლით ჩანაცვლებას. ჩვენი კონდიციონერის ხელოსანი სამუშაოს ასრულებს უმაღლესი სტანდარტით, რათა სისტემამ კვლავ გამართულად და ენერგოეფექტურად იმუშაოს.',
 			en: 'Once diagnostics identify the cause of a fault, the repair can begin. It may involve mechanical or electrical work, repairing a damaged component, or replacing it with a new one.',
 		},
 		scopeTitle: { ka: 'შეკეთების ძირითადი ეტაპები', en: 'Main repair steps' },
 		scope: [
-			{ ka: 'ზუსტი კონდიციონერის დიაგნოსტიკა და გაუმართაობის მიზეზის დადასტურება', en: 'Identifying the cause of the fault' },
+			{ ka: 'კონდიციონერის ზუსტი დიაგნოსტიკა და გაუმართაობის მიზეზის დადასტურება', en: 'Identifying the cause of the fault' },
 			{ ka: 'კონდიციონერის შეკეთება დაზიანებული დეტალის აღდგენით ან ახლით ჩანაცვლებით', en: 'Air-conditioner repair by restoring or replacing the damaged component' },
 			{ ka: 'შეკეთების დასრულების შემდეგ სისტემის ტესტირება რეალურ დატვირთვაზე', en: 'Testing the system under operating load after the repair' },
 		],
@@ -195,7 +195,7 @@ export const serviceDetails: Record<ServicePageId, ServiceDetailCopy> = {
 	},
 	'service-control-board-repair': {
 		intro: {
-			ka: 'კონდიციონერის მართვის პლატის შეკეთება მოითხოვს მაღალკვალიფიციურ მიდგომას, რადგან ის სისტემის "ტვინს" წარმოადგენს.',
+			ka: 'კონდიციონერის მართვის პლატის შეკეთება მოითხოვს მაღალკვალიფიციურ მიდგომას, რადგან ის სისტემის „ტვინს“ წარმოადგენს.',
 			en: 'Air-conditioner control-board repair requires specialist expertise because the board acts as the system’s “brain.”',
 		},
 		description: {
@@ -204,7 +204,7 @@ export const serviceDetails: Record<ServicePageId, ServiceDetailCopy> = {
 		},
 		scopeTitle: { ka: 'სერვისის ძირითადი ეტაპები', en: 'Main service steps' },
 		scope: [
-			{ ka: 'ელექტრონული სისტემების კონდიციონერის დიაგნოსტიკა', en: 'Diagnosing the air conditioner’s electronic systems' },
+			{ ka: 'კონდიციონერის ელექტრონული სისტემების დიაგნოსტიკა', en: 'Diagnosing the air conditioner’s electronic systems' },
 			{ ka: 'პლატის მდგომარეობისა და დაზიანებული მიკროელემენტების შეფასება', en: 'Assessing the board and any damaged electronic components' },
 			{ ka: 'პლატის აღდგენა (კონდიციონერის შეკეთება) ან ახლით შეცვლა', en: 'Repairing the board or replacing it with a new one, if needed' },
 		],
@@ -220,14 +220,14 @@ export const serviceDetails: Record<ServicePageId, ServiceDetailCopy> = {
 			en: 'Checking and recharging refrigerant (Freon) may be necessary when an air conditioner loses performance and no longer cools effectively.',
 		},
 		description: {
-			ka: 'თუ კონდიციონერი სათანადოდ ვერ აგრილებს ან ვერ ათბობს, პირველი ნაბიჯი კონდიციონერის დიაგნოსტიკაა. ფრეონის უკმარისობა ხშირად მიკრო-გაჟონვის ბრალია. პროფესიონალი კონდიციონერის ხელოსანი ჯერ პოულობს და აღმოფხვრის გაჟონვის წყაროს (რომელიც შეიძლება იყოს დამაკავშირებელი მილები, საორთქლებელი (შიდა „რადიატორი“), კონდენსატორი (გარე „რადიატორი“) ან გარე ბლოკში არსებული კომპონენტები, როგორიცაა კომპრესორთან დაერთება, სოლენოიდები, ოთხსვლიანი სარქველი, ფილტრები და ა.შ.), და მხოლოდ ამის შემდეგ ავსებს სისტემას მაცივარაგენტით, რათა პრობლემა განმეორებით არ იჩენდეს თავს.',
+			ka: 'თუ კონდიციონერი სათანადოდ ვერ აგრილებს ან ვერ ათბობს, პირველი ნაბიჯი კონდიციონერის დიაგნოსტიკაა. ფრეონის უკმარისობა ხშირად მიკროგაჟონვის ბრალია. პროფესიონალი კონდიციონერის ხელოსანი ჯერ პოულობს და აღმოფხვრის გაჟონვის წყაროს (რომელიც შეიძლება იყოს დამაკავშირებელი მილები, საორთქლებელი (შიდა „რადიატორი“), კონდენსატორი (გარე „რადიატორი“) ან გარე ბლოკში არსებული კომპონენტები, როგორიცაა კომპრესორთან დაერთება, სოლენოიდები, ოთხსვლიანი სარქველი, ფილტრები და ა.შ.) და მხოლოდ ამის შემდეგ ავსებს სისტემას მაცივარაგენტით, რათა პრობლემა განმეორებით არ იჩენდეს თავს.',
 			en: 'If an air conditioner is not cooling or heating properly, the first step is to diagnose the system. Low refrigerant is often caused by a small leak. A qualified technician first locates and repairs the leak, which may involve the connecting pipes, the evaporator (indoor radiator), the condenser (outdoor radiator), or outdoor-unit components such as compressor connections, solenoids, the four-way valve, or filters. Only then is the system recharged with refrigerant to help prevent the problem from recurring.',
 		},
 		scopeTitle: { ka: 'სერვისის ძირითადი ეტაპები', en: 'Main service steps' },
 		scope: [
 			{ ka: 'სისტემის მუშაობისა და წნევის დონის შეფასება', en: 'Assessing system operation and refrigerant pressure' },
 			{ ka: 'ფრეონის გაჟონვის წყაროს მოძიება და კონდიციონერის შეკეთება', en: 'Locating and repairing the source of a refrigerant leak' },
-			{ ka: 'სისტემის ვაკუუმირება და ფრეონით ზუსტი გრამობით შევსება', en: 'Evacuating the system and accurately recharging it by weight' },
+			{ ka: 'სისტემის ვაკუუმირება და ფრეონით გრამობით ზუსტი შევსება', en: 'Evacuating the system and accurately recharging it by weight' },
 		],
 		noteTitle: { ka: 'მნიშვნელოვანია', en: 'Important' },
 		note: {
@@ -237,11 +237,11 @@ export const serviceDetails: Record<ServicePageId, ServiceDetailCopy> = {
 	},
 	'service-refrigerant-leak-repair': {
 		intro: {
-			ka: 'კონდიციონერის ჟონვის პოვნა და შეკეთება მოიცავს გაჟონვის წყაროს მოძიებას, დაზიანებული მონაკვეთის შეკეთებას და სისტემის მაცივარაგენტით (ფრეონით) ზუსტ შევსებას.',
+			ka: 'კონდიციონერის გაჟონვის პოვნა და შეკეთება მოიცავს გაჟონვის წყაროს მოძიებას, დაზიანებული მონაკვეთის შეკეთებასა და სისტემის მაცივარაგენტით (ფრეონით) ზუსტ შევსებას.',
 			en: 'Air-conditioner leak detection and repair includes locating the leak, repairing the affected area, and accurately recharging the system with refrigerant.',
 		},
 		description: {
-			ka: 'კონდიციონერის ჟონვის მიზეზი შეიძლება იყოს დამაკავშირებელი მილები, საორთქლებელი (შიდა „რადიატორი“), კონდენსატორი (გარე „რადიატორი“) ან გარე ბლოკის კომპონენტები, როგორიცაა სოლენოიდები, ოთხსვლიანი სარქველი და ფილტრები. კონდიციონერის ხელოსანი მოძიებული გაჟონვის წყაროს შეაკეთებს, გადაამოწმებს სისტემის ჰერმეტულობას, შემდეგ კი სისტემას ვაკუუმირებას გაუკეთებს და მაცივარაგენტით (ფრეონით) ზუსტად შეავსებს.',
+			ka: 'კონდიციონერის გაჟონვის მიზეზი შეიძლება იყოს დამაკავშირებელი მილები, საორთქლებელი (შიდა „რადიატორი“), კონდენსატორი (გარე „რადიატორი“) ან გარე ბლოკის კომპონენტები, როგორიცაა სოლენოიდები, ოთხსვლიანი სარქველი და ფილტრები. კონდიციონერის ხელოსანი მოძიებული გაჟონვის წყაროს შეაკეთებს, გადაამოწმებს სისტემის ჰერმეტულობას, შემდეგ კი სისტემას ვაკუუმირებას გაუკეთებს და მაცივარაგენტით (ფრეონით) ზუსტად შეავსებს.',
 			en: 'An air-conditioner leak may come from the connecting pipes, the evaporator (indoor radiator), the condenser (outdoor radiator), or outdoor-unit components such as solenoids, the four-way valve, or filters. The technician locates and repairs the leak, checks the system for leaks, evacuates it, and accurately recharges it with refrigerant (Freon).',
 		},
 		scopeTitle: { ka: 'გაჟონვის მოძიებისა და შეკეთების ეტაპები', en: 'Leak detection and repair steps' },
@@ -260,22 +260,22 @@ export const serviceDetails: Record<ServicePageId, ServiceDetailCopy> = {
 	},
 	'service-deep-cleaning': {
 		intro: {
-			ka: 'კონდიციონერის სიღრმისეული წმენდა უზრუნველყოფს სუფთა ჰაერს, ბაქტერიების განადგურებას და მოწყობილობის ენერგოეფექტურობას. ის მოიცავს საორთქლებლის (რადიატორის) და კონდენსატორის (რადიატორის) წმენდას.',
+			ka: 'კონდიციონერის სიღრმისეული წმენდა უზრუნველყოფს სუფთა ჰაერს, ბაქტერიების განადგურებასა და მოწყობილობის ენერგოეფექტურობას. ის მოიცავს საორთქლებლის (რადიატორისა) და კონდენსატორის (რადიატორის) წმენდას.',
 			en: 'Deep cleaning of an air conditioner helps remove bacteria, provide cleaner air, and maintain the unit’s energy efficiency. It includes cleaning the evaporator (radiator) and condenser (radiator).',
 		},
 		description: {
-			ka: 'დროთა განმავლობაში კონდიციონერში გროვდება მტვერი და სოკო, რაც იწვევს უსიამოვნო სუნს და ამცირებს გაგრილების ძალას. სიღრმისეული წმენდისას კონდიციონერის ხელოსანი სპეციალური ანტიბაქტერიული ხსნარებითა და წნევით წმენდს შიდა და გარე ბლოკებს, მათ შორის საორთქლებელს (რადიატორს) და კონდენსატორს (რადიატორს). სუფთა ტექნიკა ნიშნავს ჯანსაღ გარემოს და ნაკლებ ელექტროენერგიის ხარჯს. გასაწმენდი კონდიციონერის სიმპტომებია მუშაობისას გადახურება და გათიშვა, წყლის წვეთა (ხშირ შემთხვევაში), ჰაერის ნაკადის შემცირება და სიცივის წარმოების შემცირება. საბოლოო ჯამში, გაუმართაობის ძირითადი პრობლემები წმენდასთან არის დაკავშირებული.',
+			ka: 'დროთა განმავლობაში კონდიციონერში გროვდება მტვერი და სოკო, რაც იწვევს უსიამოვნო სუნს და ამცირებს გაგრილების ძალას. სიღრმისეული წმენდისას კონდიციონერის ხელოსანი სპეციალური ანტიბაქტერიული ხსნარებითა და წნევით წმენდს შიდა და გარე ბლოკებს, მათ შორის საორთქლებელს (რადიატორს) და კონდენსატორს (რადიატორს). სუფთა ტექნიკა ნიშნავს ჯანსაღ გარემოსა და ელექტროენერგიის ნაკლებ ხარჯს. გასაწმენდი კონდიციონერის სიმპტომებია მუშაობისას გადახურება და გათიშვა, წყლის წვეთა (ხშირ შემთხვევაში), ჰაერის ნაკადის შემცირება და სიცივის წარმოების შემცირება. საბოლოო ჯამში, გაუმართაობის ძირითადი მიზეზები სისტემის გაუწმენდაობასთან არის დაკავშირებული.',
 			en: 'Dust and mold can build up in an air conditioner over time, causing unpleasant odors and reducing cooling performance. During a deep clean, the technician cleans the indoor and outdoor units using specialized antibacterial solutions and pressure. This includes cleaning the evaporator (radiator) and condenser (radiator). A clean unit supports a healthier environment and lower electricity use. Signs that an air conditioner may need cleaning include overheating or shutting down during operation, water dripping, reduced airflow, and reduced cooling output. Many common air-conditioner faults are related to a lack of cleaning.',
 		},
 		scopeTitle: { ka: 'წმენდის ძირითადი ეტაპები', en: 'Main cleaning steps' },
 		scope: [
 			{ ka: 'შიდა ბლოკის ფილტრებისა და საორთქლებლის (რადიატორის) ანტიბაქტერიული წმენდა', en: 'Antibacterial cleaning of the indoor-unit filters and evaporator (radiator)' },
 			{ ka: 'გარე ბლოკის კონდენსატორის (რადიატორის) წნევით წმენდა და მტვრისგან გასუფთავება', en: 'Pressure-cleaning the outdoor-unit condenser (radiator) and removing dust' },
-			{ ka: 'სისტემის საერთო შემოწმება (მინი კონდიციონერის დიაგნოსტიკა)', en: 'Checking the system overall as part of a basic air-conditioner diagnostic' },
+			{ ka: 'სისტემის საერთო შემოწმება (კონდიციონერის მინი-დიაგნოსტიკა)', en: 'Checking the system overall as part of a basic air-conditioner diagnostic' },
 		],
 		noteTitle: { ka: 'გასათვალისწინებელია', en: 'Please note' },
 		note: {
-			ka: 'თუ ტექნიკას გაგრილების პრობლემა აქვს, წმენდის გარდა შეიძლება საჭირო გახდეს დამატებითი კონდიციონერის შეკეთება.',
+			ka: 'თუ ტექნიკას გაგრილების პრობლემა აქვს, წმენდის გარდა შეიძლება საჭირო გახდეს კონდიციონერის დამატებითი შეკეთება.',
 			en: 'If the unit has an issue beyond cleaning, additional diagnostics or repair may be needed.',
 		},
 	},

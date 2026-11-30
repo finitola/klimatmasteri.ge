@@ -12,8 +12,8 @@ const contactServices = isGeorgian
 	? [
 		'კონდიციონერის მონტაჟი ან დემონტაჟი',
 		'კონდიციონერის დიაგნოსტიკა, შეკეთება ან დაზიანებული ნაწილის შეცვლა',
-		'კონდიციონერის ჟონვის პოვნა და შეკეთება',
-		'კონდიციონერიდან წყლის წვეთის პრობლემის მოგვარება',
+		'კონდიციონერის გაჟონვის პოვნა და შეკეთება',
+		'კონდიციონერიდან წყლის წვეთვის პრობლემის მოგვარება',
 		'კონდიციონერის შიდა და გარე ბლოკების ღრმა წმენდა',
 		'კონდიციონერის ფილტრების გაწმენდა',
 		'მაცივარაგენტის (ფრეონის) დონის შემოწმება ან ფრეონის ჩასხმა',
@@ -38,7 +38,7 @@ const contactServices = isGeorgian
 	<section class="mx-auto grid w-full max-w-shell gap-10 px-5 py-10 sm:px-8 sm:py-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14 lg:px-10 lg:py-16" aria-labelledby="contact-page-title">
 		<div>
 			<p class="text-small font-extrabold uppercase tracking-[0.18em] text-accent">{isGeorgian ? 'როდის უნდა დაგვიკავშირდეთ?' : 'When should you contact us?'}</p>
-			<h2 id="contact-page-title" class="georgian-caps mt-3 max-w-2xl text-h2 font-extrabold text-white">{isGeorgian ? 'გამოიძახე კონდიციონერის ხელოსანი' : 'Call an air-conditioning technician'}</h2>
+			<h2 id="contact-page-title" class="georgian-caps mt-3 max-w-2xl text-h2 font-extrabold text-white">{isGeorgian ? 'გამოიძახეთ კონდიციონერის ხელოსანი' : 'Call an air-conditioning technician'}</h2>
 			<p class="mt-4 max-w-2xl text-base leading-7 text-white/70 sm:text-lg sm:leading-8">{isGeorgian ? 'თუ გჭირდებათ:' : 'Contact us if you need:'}</p>
 			<ul class="mt-4 grid gap-3 border-l-2 border-fire pl-5 text-base leading-7 text-white/80">
 				{contactServices.map((service) => (
