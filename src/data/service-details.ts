@@ -142,7 +142,7 @@ export const serviceDetails: Record<ServicePageId, ServiceDetailCopy> = {
 		scopeTitle: { ka: 'დემონტაჟის ძირითადი ეტაპები', en: 'Main dismantling steps' },
 		scope: [
 			{ ka: 'ფრეონის (მაცივარაგენტის) გარე ბლოკში ტუმბვა და შენარჩუნება', en: 'Pumping the refrigerant (Freon) into the outdoor unit and retaining it' },
-			{ ka: 'შიდა და გარე ბლოკების უსაფრთხო კონდიციონერის დემონტაჟი', en: 'Safely removing the indoor and outdoor units' },
+			{ ka: 'კონდიციონერის შედა და გარე ბლოკების უსაფრთხო დემონტაჟი.', en: 'Safely removing the indoor and outdoor units' },
 			{ ka: 'მილების, კაბელებისა და სადრენაჟე შეერთებების ჰერმეტული გათიშვა', en: 'Sealing off and disconnecting the pipes, cables, and drain connections' },
 		],
 		noteTitle: { ka: 'გასათვალისწინებელია', en: 'Please note' },
@@ -153,7 +153,7 @@ export const serviceDetails: Record<ServicePageId, ServiceDetailCopy> = {
 	},
 	'service-diagnostics': {
 		intro: {
-			ka: 'ზუსტი კონდიციონერის დიაგნოსტიკა აუცილებელია გაუმართაობის ნამდვილი მიზეზის დროულად დასადგენად და სისტემის გადასარჩენად.',
+			ka: 'კონდიცონერის შესაკეთებლად, აუცილებელია ზუსტი დიაგნოსტიკა, ეს გვეხმარება პრობლემის პოვნაში და მის აღმოფხვრაში, ზედმეტი ძალისხმევის გარეშე..',
 			en: 'Accurate air-conditioner diagnostics are essential for promptly identifying the underlying fault and protecting the system.',
 		},
 		description: {
