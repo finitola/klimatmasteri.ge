@@ -273,7 +273,7 @@ export const pages: Record<PageId, PageDefinition> = {
 	},
 	'service-refrigerant-check': {
 		slug: { ka: 'kondicionerze-macivaregentis-freonis-donis-shemowmeba-freonis-chasxma', en: 'air-conditioner-refrigerant-level-check-and-refill' },
-		title: { ka: 'კონდიციონერზე მაცივარაგენტის (ფრეონის) დონის შემოწმება, ფრეონის ჩასხმა. | KlimatMasteri', en: 'Air Conditioner Refrigerant Check and Refill | KlimatMasteri' },
+		title: { ka: 'კონდიციონერზე მაცივარაგენტის (ფრეონის) დონის შემოწმება და ფრეონის დამატება. | KlimatMasteri', en: 'Air Conditioner Refrigerant Check and Refill | KlimatMasteri' },
 		description: { ka: 'კონდიციონერის მაცივარაგენტის მუხტის შემოწმება და მხოლოდ საჭიროების შემთხვევაში შევსება.', en: 'Checking the air-conditioner refrigerant charge and recharging it only when needed.' },
 	},
 	'service-refrigerant-leak-repair': {

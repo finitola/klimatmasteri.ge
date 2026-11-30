@@ -13,7 +13,7 @@ export const seoCopy: Record<PageId, LocalizedSeoCopy> = {
 			en: 'Air-Conditioner Repair and Installation | KlimatMasteri',
 		},
 		description: {
-			ka: 'KlimatMasteri - კონდიციონერის ხელოსანი / მონტაჟი / შეკეთება. Kondicioneris Xelosani, Kondicioneris Montaji / Sheketeba.',
+			ka: '514-12-88-21 - კონდიციონერის ხელოსანი, კონდიციონერის შეკეთება, კონდიციონერის მონტაჟი | KlimatMasteri',
 			en: 'Air-conditioner technician in Tbilisi for installation, diagnostics and repair. KlimatMasteri serves Tbilisi and the surrounding areas.',
 		},
 	},
@@ -93,7 +93,7 @@ export const seoCopy: Record<PageId, LocalizedSeoCopy> = {
 	learning: {
 		title: { ka: 'კონდიცირების სისტემები: ტიპები და მიმოხილვა | KlimatMasteri', en: 'Residential, Commercial and Industrial AC Systems Guide' },
 		description: {
-			ka: 'გაეცანით საცხოვრებელი, კომერციული და ინდუსტრიული კონდიცირების სისტემების ტიპებს, გამოყენების სფეროებსა და მათ ძირითად განსხვავებებს შორის.',
+			ka: 'გაეცანით საცხოვრებელი, კომერციული და ინდუსტრიული კონდიცირების სისტემების ტიპებს, გამოყენების სფეროებსა და მათ ძირითად განსხვავებებს.',
 			en: 'Explore residential, commercial and industrial air-conditioning system types, their common applications and the main differences between them.',
 		},
 	},
@@ -128,7 +128,7 @@ export const seoCopy: Record<PageId, LocalizedSeoCopy> = {
 	privacy: {
 		title: { ka: 'კონფიდენციალურობის პოლიტიკა: მონაცემები | KlimatMasteri', en: 'KlimatMasteri Privacy Policy and Personal Data Protection' },
 		description: {
-			ka: 'გაეცანით, რა პერსონალური მონაცემები მუშავდება ვებსაიტზე, რისთვის გამოიყენება და როგორ არის დაცული. გვერდი ხსნის მონაცემთა დაცვის წესებს.',
+			ka: 'გაეცანით, რა პერსონალური მონაცემები მუშავდება ვებსაიტზე, რისთვის გამოიყენება და როგორ არის დაცული. გვერდზე ახსნილია მონაცემთა დაცვის წესები.',
 			en: 'Learn what information the website may collect, how it is used and protected, and how to contact KlimatMasteri with questions about your data.',
 		},
 	},
@@ -142,7 +142,7 @@ export const seoCopy: Record<PageId, LocalizedSeoCopy> = {
 	'service-consultation': {
 		title: { ka: 'კონდიციონერის ხელოსნის კონსულტაცია თბილისში | KlimatMasteri', en: 'Air-Conditioner Technician Consultation in Tbilisi' },
 		description: {
-			ka: 'კონსულტაცია კონდიციონერის ხელოსანთან დაგეხმარებათ სისტემის მონტაჟის დაგეგმვასა და არსებული მოწყობილობის საჭიროებების განხილვაში. იხილეთ გვერდზე.',
+			ka: 'კონსულტაცია კონდიციონერის ხელოსანთან დაგეხმარებათ, სისტემის მონტაჟის დაგეგმვაში და  არსებული სისტემის საჭიროებების გაგებაში.',
 			en: 'Discuss installation plans, an existing system and possible repair needs with an air-conditioning technician. Review consultation details.',
 		},
 	},
