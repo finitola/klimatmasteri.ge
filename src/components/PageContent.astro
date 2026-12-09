@@ -39,6 +39,7 @@ import { serviceDetails, type ServicePageId } from '../data/service-details';
 import { resourceEnglishPages } from '../data/resource-english';
 import { getBreadcrumbs } from '../data/seo';
 import { getPageHeroAlt, homeHeroAlt } from '../data/image-alt';
+import { transliterateGeorgian } from '../utils/georgian-transliteration';
 
 interface Props {
 	locale: Locale;
@@ -173,9 +174,16 @@ if (isLicensingLearningPage) {
 					<div class="relative mx-auto flex min-h-168 max-w-shell items-center px-5 py-8 sm:min-h-176 sm:px-8 sm:py-12 lg:min-h-160 lg:px-10 lg:py-16">
 						<div class="max-w-2xl">
 							<h1 class="georgian-caps text-h1 font-extrabold tracking-tight text-white">{text.homeTitle}</h1>
+							{locale === 'ka' && <p lang="ka-Latn" class="mt-2 text-sm font-bold uppercase tracking-[0.12em] text-white/65 sm:text-base">{transliterateGeorgian(text.homeTitle)}</p>}
 							<div class="mt-5 grid gap-3 sm:grid-cols-2 sm:gap-5 lg:mt-7 lg:max-w-2xl">
-								<h2 class="georgian-caps min-w-0 border-l-2 border-accent pl-4 text-lg font-bold leading-snug text-white sm:text-xl">{text.repair}</h2>
-								<h2 class="georgian-caps min-w-0 border-l-2 border-fire pl-4 text-lg font-bold leading-snug text-white sm:text-xl">{text.installation}</h2>
+								<h2 class="georgian-caps min-w-0 border-l-2 border-accent pl-4 text-lg font-bold leading-snug text-white sm:text-xl">
+									{text.repair}
+									{locale === 'ka' && <span lang="ka-Latn" class="mt-1 block text-xs font-medium tracking-normal text-white/65 sm:text-sm">{transliterateGeorgian(text.repair)}</span>}
+								</h2>
+								<h2 class="georgian-caps min-w-0 border-l-2 border-fire pl-4 text-lg font-bold leading-snug text-white sm:text-xl">
+									{text.installation}
+									{locale === 'ka' && <span lang="ka-Latn" class="mt-1 block text-xs font-medium tracking-normal text-white/65 sm:text-sm">{transliterateGeorgian(text.installation)}</span>}
+								</h2>
 							</div>
 							<h3 class="mt-5 max-w-xl text-base font-medium leading-7 text-white/75 sm:text-lg sm:leading-8">{text.description}</h3>
 							<a class="mt-4 flex min-h-11 w-fit items-center gap-3 rounded-md font-brand text-base font-extrabold tabular-nums text-white transition-colors hover:text-fire focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:text-lg" href="tel:+995514128821" aria-label={locale === 'ka' ? 'დაგვირეკეთ: +995 514 12 88 21' : 'Call us: +995 514 12 88 21'}>
@@ -219,12 +227,18 @@ if (isLicensingLearningPage) {
 						<div class="mt-8 grid gap-x-12 gap-y-8 sm:mt-10 lg:grid-cols-2">
 							{homeServiceGroups.map((group, groupIndex) => (
 								<section aria-labelledby={`home-service-group-${groupIndex}`}>
-									<h3 id={`home-service-group-${groupIndex}`} class="georgian-caps text-base font-extrabold text-accent sm:text-lg">{group.name[locale]}</h3>
+									<h3 id={`home-service-group-${groupIndex}`} class="georgian-caps text-base font-extrabold text-accent sm:text-lg">
+										{group.name[locale]}
+										{locale === 'ka' && <span lang="ka-Latn" class="mt-1 block text-xs font-medium tracking-normal text-white/50 sm:text-sm">{transliterateGeorgian(group.name.ka)}</span>}
+									</h3>
 									<ul class="mt-3 divide-y divide-white/10 border-y border-white/10">
 										{group.services.map((service) => (
 											<li>
 												<a class="group flex min-h-14 items-center justify-between gap-3 py-3 text-white transition-colors hover:text-fire focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" href={getPagePath(locale, service.pageId)}>
-													<span class="georgian-caps text-sm font-semibold leading-6 sm:text-base">{service.name[locale]}</span>
+													<span class="min-w-0">
+														<span class="georgian-caps block text-sm font-semibold leading-6 sm:text-base">{service.name[locale]}</span>
+														{locale === 'ka' && <span lang="ka-Latn" class="mt-0.5 block text-xs leading-5 text-white/50 sm:text-sm">{transliterateGeorgian(service.name.ka)}</span>}
+													</span>
 													<svg class="size-4 shrink-0 text-accent transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
 												</a>
 											</li>
