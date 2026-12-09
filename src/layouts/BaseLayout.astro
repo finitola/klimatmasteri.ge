@@ -26,13 +26,16 @@ const htmlLocale = locale === 'ka' ? 'ka' : 'en';
 const ogLocale = locale === 'ka' ? 'ka_GE' : 'en_US';
 const isIndexable = !isNotFound && isIndexablePage(locale, pageId);
 const hreflangAlternates = isNotFound ? [] : getHreflangAlternates(pageId);
-const socialImageSource = pageId === 'works' ? worksSocialImage : homeHeroImage;
-const socialImage = await getImage({ src: socialImageSource, width: 1200, height: 630, format: 'webp', fit: 'cover', position: 'center' });
+const organizationImage = await getImage({ src: homeHeroImage, width: 1200, height: 630, format: 'webp', fit: 'cover', position: 'center' });
+const socialImage = pageId === 'works'
+	? await getImage({ src: worksSocialImage, width: 1200, height: 630, format: 'webp', fit: 'cover', position: 'center' })
+	: organizationImage;
+const organizationImageUrl = new URL(organizationImage.src, businessInfo.website).href;
 const socialImageUrl = new URL(socialImage.src, businessInfo.website).href;
 const socialImageAlt = pageId === 'works'
 	? locale === 'ka' ? 'კონდიციონერის გარე ბლოკის მონტაჟი შენობის ფასადზე' : 'An outdoor air-conditioning unit mounted on a building façade'
 	: locale === 'ka' ? 'KlimatMasteri — კონდიციონერის პროფესიული მომსახურება' : 'KlimatMasteri — professional air-conditioning services';
-const structuredData = isNotFound ? undefined : getStructuredData(locale, pageId);
+const structuredData = isNotFound ? undefined : getStructuredData(locale, pageId, organizationImageUrl);
 ---
 
 <!doctype html>

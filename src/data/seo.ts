@@ -92,7 +92,7 @@ export function getSitemapEntry(url: string) {
 	return undefined;
 }
 
-export function getStructuredData(locale: Locale, pageId: PageId) {
+export function getStructuredData(locale: Locale, pageId: PageId, organizationImageUrl: string) {
 	const orgId = `${businessInfo.website}/#organization`;
 	const websiteId = `${businessInfo.website}/#website`;
 	const pageUrl = getPageUrl(locale, pageId);
@@ -107,6 +107,7 @@ export function getStructuredData(locale: Locale, pageId: PageId) {
 			alternateName: businessInfo.alternateName,
 			url: businessInfo.website,
 			logo: { '@type': 'ImageObject', url: businessInfo.logoUrl },
+			image: { '@type': 'ImageObject', url: organizationImageUrl, width: 1200, height: 630 },
 			address: {
 				'@type': 'PostalAddress',
 				addressCountry: businessInfo.address.countryCode,
