@@ -107,6 +107,13 @@ export function getStructuredData(locale: Locale, pageId: PageId) {
 			alternateName: businessInfo.alternateName,
 			url: businessInfo.website,
 			logo: { '@type': 'ImageObject', url: businessInfo.logoUrl },
+			address: {
+				'@type': 'PostalAddress',
+				addressCountry: businessInfo.address.countryCode,
+				addressLocality: businessInfo.address.locality[locale],
+				addressRegion: businessInfo.address.region[locale],
+				postalCode: businessInfo.address.postalCode,
+			},
 			description: businessInfo.description[locale],
 			telephone: businessInfo.telephone,
 			sameAs: businessInfo.socialProfiles.map((profile) => profile.href),

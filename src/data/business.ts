@@ -9,6 +9,16 @@ export const businessInfo = {
 	logoUrl: `${SITE_URL}/favicon.svg`,
 	telephone: '+995514128821',
 	displayPhone: '+995 514 12 88 21',
+	address: {
+		countryCode: 'GE',
+		locality: { ka: 'თბილისი', en: 'Tbilisi' },
+		region: { ka: 'საბურთალო', en: 'Saburtalo' },
+		postalCode: '0160',
+		display: {
+			ka: 'საქართველო, თბილისი, საბურთალო, 0160',
+			en: 'Georgia, Tbilisi, Saburtalo, 0160',
+		},
+	},
 	socialProfiles: [
 		{ id: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/klimatmasteri' },
 		{ id: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/klimatmasteri.ge/' },

@@ -1,5 +1,6 @@
 ---
 import type { Locale } from '../data/site';
+import { businessInfo } from '../data/business';
 import GeorgiaContactMap from './GeorgiaContactMap.astro';
 
 interface Props {
@@ -51,7 +52,7 @@ const contactServices = isGeorgian
 		</div>
 		<div>
 			<GeorgiaContactMap locale={locale} />
-			<p class="georgian-caps mt-5 text-center text-base font-extrabold text-white sm:text-lg">{isGeorgian ? 'მისამართი: თბილისი, საბურთალო' : 'Location: Tbilisi, Saburtalo'}</p>
+			<p class="georgian-caps mt-5 text-center text-base font-extrabold text-white sm:text-lg">{isGeorgian ? `მისამართი: ${businessInfo.address.display.ka}` : `Location: ${businessInfo.address.display.en}`}</p>
 			<p class="georgian-caps mt-5 text-center text-base font-extrabold text-accent sm:text-lg">{isGeorgian ? 'მომსახურება: თბილისი და მისი შემოგარენი' : 'Service area: Tbilisi and the surrounding area'}</p>
 		</div>
 	</section>
