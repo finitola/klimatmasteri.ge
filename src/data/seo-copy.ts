@@ -13,7 +13,7 @@ export const seoCopy: Record<PageId, LocalizedSeoCopy> = {
 			en: 'Air-Conditioner Repair and Installation | KlimatMasteri',
 		},
 		description: {
-			ka: ' 514-128-821 - კონდიციონერის ხელოსანი, კონდიციონერის მონტაჟი, კონდიციონერის შეკეთება, კონდიციონერის პლატის აღდგენა, კონდიციონერის გაწმენდა - შიდა და გარე ბლოკების.',
+			ka: 'კონდიციონერის ხელოსანი - კონდიციონერის მონტაჟი, დემონტაჟი, დიაგნოსტიკა - შეკეთება, გაწმენდა - შიდა და გარე ბლოკების. კონდიციონერის სრული სერვისი.',
 			en: 'Air-conditioner technician in Tbilisi for installation, diagnostics and repair. KlimatMasteri serves Tbilisi and the surrounding areas.',
 		},
 	},
