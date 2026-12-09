@@ -35,9 +35,9 @@ const georgianToLatin: Readonly<Record<string, string>> = {
 }
 
 export function transliterateGeorgian(value: string): string {
-	const preoniSpelling = value.replaceAll('ფრეონ', 'freon')
+	const freonSpelling = value.replaceAll('ფრეონ', 'freon')
 	return Array.from(
-		preoniSpelling,
+		freonSpelling,
 		(character) => georgianToLatin[character] ?? character,
 	)
 		.join('')
