@@ -289,7 +289,6 @@ export const pages: Record<PageId, PageDefinition> = {
 };
 
 export const mainNavigation: PageId[] = ['home', 'services', 'faq', 'works', 'about', 'contact'];
-export const footerNavigation: PageId[] = ['home', 'services', 'about', 'contact', 'faq', 'works'];
 export const resourceNavigation: PageId[] = ['learning', 'air-conditioner-components', 'air-conditioner-service', 'air-conditioner-electrical', 'refrigerants', 'licensing', 'calculators'];
 export const servicePageIds: PageId[] = [
 	'service-consultation',

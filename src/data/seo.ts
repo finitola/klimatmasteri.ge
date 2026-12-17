@@ -1,5 +1,5 @@
 import { businessInfo } from './business';
-import { getPagePath, indexablePageIdsByLocale, isIndexablePage, pageIds, pages, servicePageIds, getPageUrl, type Locale, type PageId } from './site';
+import { getPagePath, isIndexablePage, pageIds, pages, servicePageIds, getPageUrl, type Locale, type PageId } from './site';
 import { serviceDetails, type ServicePageId } from './service-details';
 import { seoCopy } from './seo-copy';
 
@@ -56,6 +56,10 @@ export function getMetaDescription(locale: Locale, pageId: PageId): string {
 	return `${metaDescriptionPrefix}${seoCopy[pageId].description[locale]}`;
 }
 
+export function stripBrandTitle(title: string): string {
+	return title.split(/\s*\|\s*|\s+[—-]\s+/)[0].trim();
+}
+
 export function getBreadcrumbs(locale: Locale, pageId: PageId) {
 	const items: { name: string; url: string; href: string }[] = [{
 		name: locale === 'ka' ? 'მთავარი' : 'Home',
@@ -68,7 +72,7 @@ export function getBreadcrumbs(locale: Locale, pageId: PageId) {
 		href: getPagePath(locale, 'services'),
 	});
 	if (pageId !== 'home') {
-		const shortName = pages[pageId].title[locale].split(/\s*[|\-—]\s*/)[0].trim();
+		const shortName = stripBrandTitle(pages[pageId].title[locale]);
 		items.push({ name: shortName, url: getPageUrl(locale, pageId), href: getPagePath(locale, pageId) });
 	}
 	return items;
@@ -82,10 +86,14 @@ export function getHreflangAlternates(pageId: PageId) {
 
 export function getSitemapEntry(url: string) {
 	const normalized = url.replace(/\/$/u, '') || `${businessInfo.website}/`;
-	for (const pageId of indexablePageIdsByLocale.ka) {
+	for (const pageId of pageIds) {
 		for (const locale of ['ka', 'en'] as const) {
+			if (!isIndexablePage(locale, pageId)) continue;
 			if (getPageUrl(locale, pageId).replace(/\/$/u, '') !== normalized) continue;
-			const links = getHreflangAlternates(pageId).map(({ locale: lang, url: alternateUrl }) => ({ lang, url: alternateUrl }));
+			const links: { lang: Locale | 'x-default'; url: string }[] = getHreflangAlternates(pageId).map(({ locale: lang, url: alternateUrl }) => ({ lang, url: alternateUrl }));
+			if (isIndexablePage('ka', pageId)) {
+				links.push({ lang: 'x-default', url: getPageUrl('ka', pageId) });
+			}
 			return { pageId, locale, links };
 		}
 	}
@@ -99,14 +107,20 @@ export function getStructuredData(locale: Locale, pageId: PageId, organizationIm
 	const pageIdUrl = `${pageUrl}#webpage`;
 	const breadcrumbs = getBreadcrumbs(locale, pageId);
 	const breadcrumbId = `${pageUrl}#breadcrumb`;
+	const openingHoursSpecification = [{
+		'@type': 'OpeningHoursSpecification',
+		dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map((day) => `https://schema.org/${day}`),
+		opens: '00:00',
+		closes: '23:59',
+	}];
 	const graph: Record<string, unknown>[] = [
 		{
-			'@type': 'Organization',
+			'@type': 'HVACBusiness',
 			'@id': orgId,
 			name: businessInfo.name,
 			alternateName: businessInfo.alternateName,
 			url: businessInfo.website,
-			logo: { '@type': 'ImageObject', url: businessInfo.logoUrl },
+			logo: { '@type': 'ImageObject', url: businessInfo.logoUrl, width: 512, height: 512 },
 			image: { '@type': 'ImageObject', url: organizationImageUrl, width: 1200, height: 630 },
 			address: {
 				'@type': 'PostalAddress',
@@ -119,17 +133,13 @@ export function getStructuredData(locale: Locale, pageId: PageId, organizationIm
 			telephone: businessInfo.telephone,
 			sameAs: businessInfo.socialProfiles.map((profile) => profile.href),
 			areaServed: { '@type': 'City', name: locale === 'ka' ? 'თბილისი' : 'Tbilisi', containedInPlace: { '@type': 'Country', name: locale === 'ka' ? 'საქართველო' : 'Georgia' } },
+			openingHoursSpecification,
 			contactPoint: {
 				'@type': 'ContactPoint',
 				telephone: businessInfo.telephone,
 				contactType: locale === 'ka' ? 'მომხმარებელთა მომსახურება' : 'customer service',
 				availableLanguage: ['Georgian', 'English'],
-				hoursAvailable: [{
-					'@type': 'OpeningHoursSpecification',
-					dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map((day) => `https://schema.org/${day}`),
-					opens: '00:00',
-					closes: '23:59',
-				}],
+				hoursAvailable: openingHoursSpecification,
 			},
 		},
 		{
@@ -163,15 +173,16 @@ export function getStructuredData(locale: Locale, pageId: PageId, organizationIm
 
 	if (servicePageIds.includes(pageId)) {
 		const serviceId = pageId as ServicePageId;
+		const serviceName = stripBrandTitle(pages[pageId].title[locale]);
 		graph.push({
 			'@type': 'Service',
 			'@id': `${pageUrl}#service`,
-			name: pages[pageId].title[locale].split(' | ')[0],
+			name: serviceName,
 			description: serviceDetails[serviceId].description[locale],
 			url: pageUrl,
-			serviceType: pages[pageId].title[locale].split(' | ')[0],
+			serviceType: serviceName,
 			provider: { '@id': orgId },
-			areaServed: { '@type': 'City', name: locale === 'ka' ? 'თბილისი და მისი შემოგარენი' : 'Tbilisi and the surrounding area' },
+			areaServed: { '@type': 'AdministrativeArea', name: businessInfo.serviceArea[locale] },
 		});
 	}
 

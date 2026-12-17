@@ -24,7 +24,7 @@ const footerText = locale === 'ka'
 		socials: 'სოციალური ქსელები',
 		contact: 'კონტაქტი',
 		address: businessInfo.address.display.ka,
-		hours: 'ვმუშაობთ 24/7',
+		hours: businessInfo.openingHoursText.ka,
 		copyright: 'ყველა უფლება დაცულია',
 	}
 	: {
@@ -35,7 +35,7 @@ const footerText = locale === 'ka'
 		socials: 'Social media',
 		contact: 'Contact',
 		address: businessInfo.address.display.en,
-		hours: 'Open 24/7',
+		hours: businessInfo.openingHoursText.en,
 		copyright: 'All rights reserved',
 	};
 
@@ -136,7 +136,7 @@ const socialLinks = businessInfo.socialProfiles;
 						<svg class="mt-0.5 size-5 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" aria-hidden="true">
 							<path d="M7.2 3.8h2.1l1.1 4.3-1.7 1.7a14.2 14.2 0 0 0 5.5 5.5l1.7-1.7 4.3 1.1v2.1c0 1-.8 1.8-1.8 1.8A15.6 15.6 0 0 1 5.4 5.6c0-1 .8-1.8 1.8-1.8Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
 						</svg>
-						<a class="rounded-sm transition-colors hover:text-fire focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" href="tel:+995514128821">+995 514 12 88 21</a>
+						<a class="rounded-sm transition-colors hover:text-fire focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" href={`tel:${businessInfo.telephone}`}>{businessInfo.displayPhone}</a>
 					</li>
 					<li class="flex items-start gap-3">
 						<svg class="mt-0.5 size-5 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" aria-hidden="true">

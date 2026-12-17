@@ -1,5 +1,21 @@
 const header = document.querySelector<HTMLElement>('[data-site-header]');
 const topButton = document.querySelector<HTMLButtonElement>('[data-scroll-top]');
+const mobileMenu = header?.querySelector<HTMLDetailsElement>('details');
+
+if (mobileMenu) {
+	document.addEventListener('keydown', (event) => {
+		if (event.key === 'Escape' && mobileMenu.open) {
+			mobileMenu.open = false;
+			mobileMenu.querySelector<HTMLElement>('summary')?.focus();
+		}
+	});
+
+	document.addEventListener('click', (event) => {
+		if (mobileMenu.open && event.target instanceof Node && !mobileMenu.contains(event.target)) {
+			mobileMenu.open = false;
+		}
+	});
+}
 
 if (header || topButton) {
 	let isScrolled = header?.hasAttribute('data-scrolled') ?? false;
@@ -16,7 +32,6 @@ if (header || topButton) {
 		if (header && nextIsScrolled !== isScrolled) {
 			isScrolled = nextIsScrolled;
 			header.toggleAttribute('data-scrolled', nextIsScrolled);
-			header.style.setProperty('--site-header-height', nextIsScrolled ? '3.75rem' : '4.5rem');
 		}
 
 		if (topButton && nextIsVisible !== isVisible) {

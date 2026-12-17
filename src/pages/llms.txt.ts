@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { businessInfo } from '../data/business';
-import { pages, servicePageIds, getPageUrl } from '../data/site';
+import { stripBrandTitle } from '../data/seo';
+import { pages, resourceNavigation, servicePageIds, getPageUrl } from '../data/site';
 
 export const GET: APIRoute = () => {
 	const content = [
@@ -9,25 +10,38 @@ export const GET: APIRoute = () => {
 		`> ${businessInfo.description.ka}`,
 		'',
 		'## Business Information',
-		`- Phone: ${businessInfo.telephone}`,
-		`- Service Area: Tbilisi, Georgia (თბილისი, საქართველო)`,
-		`- Hours: 24/7 (ორშაბათი - კვირა)`,
+		`- Name: ${businessInfo.name} (${businessInfo.alternateName})`,
+		`- Phone: ${businessInfo.displayPhone} (${businessInfo.telephone})`,
+		`- Location: ${businessInfo.address.display.en} (${businessInfo.address.display.ka})`,
+		`- Service Area: ${businessInfo.serviceArea.en} (${businessInfo.serviceArea.ka})`,
+		`- Hours: ${businessInfo.openingHoursText.en} (${businessInfo.openingHoursText.ka})`,
 		`- Website: ${businessInfo.website}`,
 		'',
-		'## Main Pages',
+		'## Main Pages (Georgian)',
 		`- [Home](${getPageUrl('ka', 'home')}): ${pages.home.description.ka}`,
 		`- [Services](${getPageUrl('ka', 'services')}): ${pages.services.description.ka}`,
 		`- [About Us](${getPageUrl('ka', 'about')}): ${pages.about.description.ka}`,
 		`- [Contact](${getPageUrl('ka', 'contact')}): ${pages.contact.description.ka}`,
 		`- [FAQ](${getPageUrl('ka', 'faq')}): ${pages.faq.description.ka}`,
-		`- [${pages.works.title.ka.split(' | ')[0]}](${getPageUrl('ka', 'works')}): ${pages.works.description.ka}`,
+		`- [${stripBrandTitle(pages.works.title.ka)}](${getPageUrl('ka', 'works')}): ${pages.works.description.ka}`,
+		'',
+		'## Main Pages (English)',
+		`- [Home](${getPageUrl('en', 'home')}): ${pages.home.description.en}`,
+		`- [Services](${getPageUrl('en', 'services')}): ${pages.services.description.en}`,
+		`- [About Us](${getPageUrl('en', 'about')}): ${pages.about.description.en}`,
+		`- [Contact](${getPageUrl('en', 'contact')}): ${pages.contact.description.en}`,
+		`- [FAQ](${getPageUrl('en', 'faq')}): ${pages.faq.description.en}`,
+		`- [${stripBrandTitle(pages.works.title.en)}](${getPageUrl('en', 'works')}): ${pages.works.description.en}`,
 		'',
 		'## Services (Georgian)',
-		...servicePageIds.map(id => `- [${pages[id].title.ka.split(' - ')[0].trim()}](${getPageUrl('ka', id)}): ${pages[id].description.ka}`),
+		...servicePageIds.map((id) => `- [${stripBrandTitle(pages[id].title.ka)}](${getPageUrl('ka', id)}): ${pages[id].description.ka}`),
 		'',
 		'## Services (English)',
-		...servicePageIds.map(id => `- [${pages[id].title.en.split(' | ')[0].trim()}](${getPageUrl('en', id)}): ${pages[id].description.en}`),
-		''
+		...servicePageIds.map((id) => `- [${stripBrandTitle(pages[id].title.en)}](${getPageUrl('en', id)}): ${pages[id].description.en}`),
+		'',
+		'## Guides, Calculators & Licensing Resources',
+		...resourceNavigation.map((id) => `- [${stripBrandTitle(pages[id].title.ka)}](${getPageUrl('ka', id)}): ${pages[id].description.ka}`),
+		'',
 	].join('\n');
 
 	return new Response(content, {

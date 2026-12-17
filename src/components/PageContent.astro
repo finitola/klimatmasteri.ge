@@ -20,6 +20,7 @@ import AirConditionerRepairContent from './AirConditionerRepairContent.astro';
 import ContactActions from './ContactActions.astro';
 import ContactPageContent from './ContactPageContent.astro';
 import FaqContent from './FaqContent.astro';
+import HomeStatisticsSection from './HomeStatisticsSection.astro';
 import HomeSystemsSection from './HomeSystemsSection.astro';
 import HvacSystemsContent from './HvacSystemsContent.astro';
 import LicensingExamContent from './LicensingExamContent.astro';
@@ -113,7 +114,7 @@ const homeServiceGroups: HomeServiceGroup[] = [
 			{ pageId: 'service-diagnostics', name: { ka: 'კონდიციონერის დიაგნოსტიკა', en: 'Air conditioner diagnostics' } },
 			{ pageId: 'service-repair', name: { ka: 'კონდიციონერის შეკეთება', en: 'Air conditioner repair' } },
 			{ pageId: 'service-water-leak', name: { ka: 'კონდიციონერიდან წყლის გაჟონვის შეკეთება', en: 'Air conditioner water leak repair' } },
-			{ pageId: 'services', name: { ka: 'კონდიციონერის ფილტრების გაწმენდა', en: 'Air conditioner filter cleaning' } },
+			{ pageId: 'service-deep-cleaning', name: { ka: 'კონდიციონერის ფილტრების გაწმენდა', en: 'Air conditioner filter cleaning' } },
 			{ pageId: 'service-deep-cleaning', name: { ka: 'კონდიციონერის შიდა და გარე ბლოკების სიღრმისეული წმენდა', en: 'Air conditioner indoor and outdoor unit deep cleaning' } },
 			{ pageId: 'service-refrigerant-leak-repair', name: { ka: 'კონდიციონერიდან მაცივარაგენტის (ფრეონის) გაჟონვის პოვნა და შეკეთება', en: 'Air conditioner refrigerant (Freon) leak detection and repair' } },
 			{ pageId: 'service-refrigerant-check', name: { ka: 'კონდიციონერზე მაცივარაგენტის (ფრეონის) დონის შემოწმება, ფრეონის ჩასხმა', en: 'Air conditioner refrigerant (Freon) level check and refill' } },
@@ -190,12 +191,12 @@ if (isLicensingLearningPage) {
 									{locale === 'en' && <span lang="ka-Latn" class="mt-1 block text-xs font-medium tracking-normal text-white/65 sm:text-sm">{transliterateGeorgian(latinizableHomeText.installation)}</span>}
 								</h2>
 							</div>
-							<h3 class="mt-5 max-w-xl text-base font-medium leading-7 text-white/75 sm:text-lg sm:leading-8">{text.description}</h3>
-							<a class="mt-4 flex min-h-11 w-fit items-center gap-3 rounded-md font-brand text-base font-extrabold tabular-nums text-white transition-colors hover:text-fire focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:text-lg" href="tel:+995514128821" aria-label={locale === 'ka' ? 'დაგვირეკეთ: +995 514 12 88 21' : 'Call us: +995 514 12 88 21'}>
+							<p class="mt-5 max-w-xl text-base font-medium leading-7 text-white/75 sm:text-lg sm:leading-8">{text.description}</p>
+							<a class="mt-4 flex min-h-11 w-fit items-center gap-3 rounded-md font-brand text-base font-extrabold tabular-nums text-white transition-colors hover:text-fire focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:text-lg" href={`tel:${businessInfo.telephone}`} aria-label={locale === 'ka' ? `დაგვირეკეთ: ${businessInfo.displayPhone}` : `Call us: ${businessInfo.displayPhone}`}>
 								<svg class="size-5 text-fire" viewBox="0 0 24 24" fill="none" aria-hidden="true">
 									<path d="M7.2 3.8h2.1l1.1 4.3-1.7 1.7a14.2 14.2 0 0 0 5.5 5.5l1.7-1.7 4.3 1.1v2.1c0 1-.8 1.8-1.8 1.8A15.6 15.6 0 0 1 5.4 5.6c0-1 .8-1.8 1.8-1.8Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
 								</svg>
-								<span>+995 514 12 88 21</span>
+								<span>{businessInfo.displayPhone}</span>
 							</a>
 							<a class="mt-3 flex min-h-12 w-fit items-center gap-3 rounded-full border border-white/25 px-5 text-sm font-bold text-white transition-colors hover:border-accent hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" href={getPagePath(locale, 'services')}>
 								<span>{pageLabels.services[locale]}</span>
@@ -215,11 +216,11 @@ if (isLicensingLearningPage) {
 						</div>
 						<div class="flex flex-col items-center py-4 text-center sm:px-5 sm:py-5 lg:px-8">
 							<p class="text-small font-bold uppercase tracking-[0.16em] text-accent">{locale === 'ka' ? 'ტელეფონი' : 'Phone'}</p>
-							<a class="mt-1 inline-flex rounded-sm text-sm font-bold tabular-nums text-white hover:text-fire focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" href="tel:+995514128821">+995 514 12 88 21</a>
+							<a class="mt-1 inline-flex rounded-sm text-sm font-bold tabular-nums text-white hover:text-fire focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" href={`tel:${businessInfo.telephone}`}>{businessInfo.displayPhone}</a>
 						</div>
 						<div class="flex flex-col items-center py-4 text-center sm:px-5 sm:py-5 lg:px-8">
 							<p class="text-small font-bold uppercase tracking-[0.16em] text-accent">{locale === 'ka' ? 'სამუშაო დრო' : 'Hours'}</p>
-							<p class="mt-1 text-sm font-semibold text-white">{locale === 'ka' ? 'ვმუშაობთ 24/7' : 'Open 24/7'}</p>
+							<p class="mt-1 text-sm font-semibold text-white">{businessInfo.openingHoursText[locale]}</p>
 						</div>
 					</div>
 				</section>
@@ -268,25 +269,7 @@ if (isLicensingLearningPage) {
 					</div>
 				</section>
 
-				<section class="border-t border-white/10 bg-night" aria-labelledby="home-statistics-title">
-						<div class="mx-auto max-w-shell px-5 py-10 sm:px-8 sm:py-12 lg:px-10 lg:py-14">
-							<h2 id="home-statistics-title" class="georgian-caps text-h2 font-extrabold text-white">{locale === 'ka' ? 'ჩვენი გამოცდილება' : 'Our experience'}</h2>
-							<div class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4" data-statistics>
-								<div class="flex min-h-36 flex-col items-center justify-center border border-white/10 bg-night-panel px-4 py-6 text-center sm:min-h-40">
-									<p class="font-brand text-4xl font-extrabold leading-none tabular-nums text-accent sm:text-5xl"><span data-count="1000">1000</span>+</p>
-									<p class="georgian-caps mt-4 text-base font-bold text-white/80">{locale === 'ka' ? 'კონდიციონერის მონტაჟი' : 'Air conditioner installations'}</p>
-								</div>
-								<div class="flex min-h-36 flex-col items-center justify-center border border-white/10 bg-night-panel px-4 py-6 text-center sm:min-h-40">
-									<p class="font-brand text-4xl font-extrabold leading-none tabular-nums text-fire sm:text-5xl"><span data-count="1000">1000</span>+</p>
-									<p class="georgian-caps mt-4 text-base font-bold text-white/80">{locale === 'ka' ? 'კონდიციონერის შეკეთება' : 'Air conditioner repairs'}</p>
-								</div>
-								<div class="flex min-h-36 flex-col items-center justify-center border border-white/10 bg-night-panel px-4 py-6 text-center sm:min-h-40">
-									<p class="font-brand text-4xl font-extrabold leading-none tabular-nums text-accent sm:text-5xl"><span data-count="2000">2000</span>+</p>
-									<p class="georgian-caps mt-4 text-base font-bold text-white/80">{locale === 'ka' ? 'კმაყოფილი მომხმარებელი' : 'Satisfied customers'}</p>
-								</div>
-							</div>
-						</div>
-				</section>
+				<HomeStatisticsSection locale={locale} />
 			</>
 		) : (
 			<>
@@ -436,7 +419,7 @@ if (isLicensingLearningPage) {
 												<h2 class="georgian-caps text-h3 font-bold text-white">საინჟინრო გამოთვლები</h2>
 												<p class="mt-3 text-base leading-7 text-white/80 sm:text-lg sm:leading-8">გამოიყენეთ ჩვენი პროფესიული კალკულატორები სიმძლავრის, ძაბვის ვარდნის, თბოიზოლაციისა და სხვა HVAC/R პარამეტრების ზუსტი გამოთვლისთვის.</p>
 												<div class="mt-5 flex items-start gap-3 rounded-xl border border-fire/20 bg-fire/5 p-4">
-													<svg class="mt-0.5 size-5 shrink-0 text-fire" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+													<svg class="mt-0.5 size-5 shrink-0 text-fire" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
 													<p class="text-sm leading-6 text-white/80">
 														<strong class="font-semibold text-white">გაითვალისწინეთ:</strong> მოცემული კალკულატორების შედეგები არის საორიენტაციო და არ წარმოადგენს ზედმიწევნით ზუსტ საინჟინრო გათვლას.
 													</p>
@@ -477,9 +460,7 @@ if (isLicensingLearningPage) {
 											<p class="mt-5 max-w-3xl text-base font-bold leading-7 text-white/85">{locale === 'ka' ? 'KlimatMasteri.ge-ის გამოყენებით თქვენ ეთანხმებით ქვემოთ მოცემულ პირობებს' : 'By using KlimatMasteri.ge, you agree to the terms below.'}</p>
 										) : isServiceDetail ? (
 											<p class="mt-5 max-w-2xl border-l-2 border-accent pl-4 text-base leading-7 text-white/70 sm:text-lg sm:leading-8">{serviceDetails[pageId as ServicePageId].intro[locale]}</p>
-										) : !isServicesPage && !isPrivacyPage && !isTermsPage && !isFaqPage && !isWorksPage && (!isContactPage || locale === 'en') && (
-											<p class="mt-5 max-w-2xl border-l-2 border-accent pl-4 text-base leading-7 text-white/70 sm:text-lg sm:leading-8">{resourceEnglishPages[pageId]?.intro ?? text.placeholder}</p>
-										)}
+										) : null}
 									</div>
 									{isServiceDetail && (
 										<a class="group inline-flex min-h-11 items-center gap-2 self-start text-sm font-bold text-white/70 transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:mb-2 sm:mt-0 sm:self-end" href={getPagePath(locale, 'services')}>
@@ -499,7 +480,7 @@ if (isLicensingLearningPage) {
 					<article class="mx-auto w-full max-w-shell px-5 py-10 sm:px-8 sm:py-14 lg:px-10 lg:py-16">
 						<section class="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
 							<div class="max-w-3xl">
-								<p class="text-small font-extrabold uppercase tracking-[0.16em] text-accent">{locale === 'ka' ? 'ჩვენი გამოცდილება' : 'Our experience'}</p>
+								<h2 class="text-small font-extrabold uppercase tracking-[0.16em] text-accent">{locale === 'ka' ? 'ჩვენი გამოცდილება' : 'Our experience'}</h2>
 								<p class="mt-4 text-base font-bold leading-7 text-white sm:text-lg sm:leading-8">{locale === 'ka' ? 'ჩვენ წლების განმავლობაში ვემსახურებით მომხმარებლებს თბილისსა და მის შემოგარენში. ჩვენი მიზანია, შეგიქმნათ კომფორტული გარემო თქვენთვის სასურველი კლიმატით როგორც სახლებში, ასევე კომერციულ სივრცეში.' : 'We have served customers in Tbilisi and the surrounding area for years. Our goal is to create a comfortable environment with the climate you want, in both homes and commercial spaces.'}</p>
 								<p class="mt-5 text-base font-bold leading-7 text-white/80 sm:text-lg sm:leading-8">{locale === 'ka' ? 'ჩვენი სამუშაო გამოცდილება მოიცავს როგორც სპლიტ/მულტისპლიტ კონდიცირების სისტემებს, ასევე კომერციულ სისტემებს, როგორიცაა: VRV/VRF, RoofTop, Chiller, AHU და სხვა.' : 'Our work experience includes split and multi-split air-conditioning systems, as well as commercial systems such as VRV/VRF, rooftop units, chillers, AHUs, and others.'}</p>
 							</div>
@@ -552,7 +533,7 @@ if (isLicensingLearningPage) {
 							</section>
 							<section>
 								<h2 class="georgian-caps text-h3 font-bold text-white">{locale === 'ka' ? 'ინფორმაციის დაცვა' : 'Data protection'}</h2>
-								<p class="mt-3 text-base leading-7 text-white/75">{locale === 'ka' ? 'KlimatMasteri.Ge იღებს შესაბამის ტექნიკურ და ორგანიზაციულ ზომებს თქვენი ინფორმაციის დასაცავად.' : 'KlimatMasteri.ge takes appropriate technical and organizational measures to protect your information.'}</p>
+								<p class="mt-3 text-base leading-7 text-white/75">{locale === 'ka' ? 'KlimatMasteri.ge იღებს შესაბამის ტექნიკურ და ორგანიზაციულ ზომებს თქვენი ინფორმაციის დასაცავად.' : 'KlimatMasteri.ge takes appropriate technical and organizational measures to protect your information.'}</p>
 								<p class="mt-3 text-base leading-7 text-white/75">{locale === 'ka' ? 'ჩვენ არ ვყიდით და არ გადავცემთ თქვენს პერსონალურ მონაცემებს მესამე პირებს, გარდა კანონით გათვალისწინებული შემთხვევებისა.' : 'We do not sell or share your personal data with third parties, except where required by law.'}</p>
 							</section>
 							<section>
@@ -580,8 +561,8 @@ if (isLicensingLearningPage) {
 							</section>
 							<section>
 								<h2 class="georgian-caps text-h3 font-bold text-white">{locale === 'ka' ? 'საკონტაქტო ინფორმაცია' : 'Contact information'}</h2>
-								<p class="mt-3 text-base leading-7 text-white/75">KlimatMasteri.Ge</p>
-								<p class="text-base leading-7 text-white/75">{locale === 'ka' ? 'ტელეფონი:' : 'Phone:'} <a class="font-semibold text-white underline decoration-accent underline-offset-4 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" href="tel:+995514128821">+995 514 12 88 21</a></p>
+								<p class="mt-3 text-base leading-7 text-white/75">KlimatMasteri.ge</p>
+								<p class="text-base leading-7 text-white/75">{locale === 'ka' ? 'ტელეფონი:' : 'Phone:'} <a class="font-semibold text-white underline decoration-accent underline-offset-4 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" href={`tel:${businessInfo.telephone}`}>{businessInfo.displayPhone}</a></p>
 							</section>
 						</div>
 					</article>
@@ -619,7 +600,7 @@ if (isLicensingLearningPage) {
 							<section>
 								<h2 class="georgian-caps text-h3 font-bold text-white">{locale === 'ka' ? 'საკონტაქტო ინფორმაცია' : 'Contact information'}</h2>
 								<p class="mt-3 text-base leading-7 text-white/75">KlimatMasteri.ge</p>
-								<p class="text-base leading-7 text-white/75">{locale === 'ka' ? 'ტელეფონი:' : 'Phone:'} <a class="font-semibold text-white underline decoration-accent underline-offset-4 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" href="tel:+995514128821">+995 514 12 88 21</a></p>
+								<p class="text-base leading-7 text-white/75">{locale === 'ka' ? 'ტელეფონი:' : 'Phone:'} <a class="font-semibold text-white underline decoration-accent underline-offset-4 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" href={`tel:${businessInfo.telephone}`}>{businessInfo.displayPhone}</a></p>
 							</section>
 						</div>
 					</article>
@@ -639,7 +620,7 @@ if (isLicensingLearningPage) {
 				{isServicesPage && (
 					<section class="mx-auto w-full max-w-shell px-5 py-10 sm:px-8 sm:py-12 lg:px-10 lg:py-14">
 						<div class="max-w-2xl">
-							<p class="text-small font-extrabold uppercase tracking-[0.18em] text-fire">{locale === 'ka' ? 'სერვისების ჩამონათვალი' : 'Our services'}</p>
+							<h2 class="text-small font-extrabold uppercase tracking-[0.18em] text-fire">{locale === 'ka' ? 'სერვისების ჩამონათვალი' : 'Our services'}</h2>
 						</div>
 						<ol class="mt-8 border-t border-white/10 sm:mt-10" aria-label={locale === 'ka' ? 'კონდიციონერის სერვისები' : 'Air conditioner services'}>
 							{servicePageIds.map((serviceId, index) => (
@@ -663,7 +644,7 @@ if (isLicensingLearningPage) {
 					<RelatedPages locale={locale} relatedIds={relatedIds} />
 				)}
 				{(() => {
-					const isResourcePage = resourceNavigation.includes(pageId as any) || isAnyLicensingPage;
+					const isResourcePage = resourceNavigation.includes(pageId) || isAnyLicensingPage;
 					const showCta = isServicesPage || isServiceDetail || pageId === 'faq' || isAboutPage || isContactPage || isResourcePage;
 					
 					if (!showCta) return null;
@@ -689,48 +670,3 @@ if (isLicensingLearningPage) {
 		)}
 	</main>
 </BaseLayout>
-
-<script>
-	const statistics = document.querySelector<HTMLElement>('[data-statistics]');
-	const counters = statistics?.querySelectorAll<HTMLElement>('[data-count]') ?? [];
-	const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-	if (statistics && counters.length > 0 && !reducedMotion) {
-		const startCounting = () => {
-			const targets = Array.from(counters, (counter) => Number(counter.dataset.count));
-			const startTime = performance.now();
-			const duration = 1400;
-
-			counters.forEach((counter) => {
-				counter.textContent = '0';
-			});
-
-			const update = (now: number) => {
-				const progress = Math.min((now - startTime) / duration, 1);
-				const easedProgress = 1 - Math.pow(1 - progress, 3);
-
-				counters.forEach((counter, index) => {
-					const target = targets[index];
-					if (target !== undefined) counter.textContent = String(Math.floor(target * easedProgress));
-				});
-
-				if (progress < 1) window.requestAnimationFrame(update);
-			};
-
-			window.requestAnimationFrame(update);
-		};
-
-		if ('IntersectionObserver' in window) {
-			const observer = new IntersectionObserver((entries) => {
-				if (entries.some((entry) => entry.isIntersecting)) {
-					observer.disconnect();
-					startCounting();
-				}
-			}, { threshold: 0.25 });
-
-			observer.observe(statistics);
-		} else {
-			startCounting();
-		}
-	}
-</script>

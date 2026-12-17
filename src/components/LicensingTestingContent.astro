@@ -10,12 +10,52 @@ interface Props {
 const { locale } = Astro.props;
 const text = locale === 'ka'
 	? {
-		title: 'სიმულაციური გამოცდა', introStart: 'ტესტირება შედგება', introMiddle: 'კითხვისგან, რომელიც შემთხვევითობის პრინციპით აირჩევა', introEnd: '-კითხვიანი ბაზიდან. გამოცდის ჩასაბარებლად საჭიროა მინიმუმ', correctAnswers: 'სწორი პასუხი.', minutes: 'წუთი', threshold: 'ბარიერი', start: 'დაწყება', timeLeft: 'დარჩენილი დრო', answered: 'გაცემული:', unanswered: 'დარჩენილი:', previous: 'წინა კითხვაზე დაბრუნება', question: 'კითხვა', loading: 'იტვირთება...', next: 'შემდეგი', skip: 'გამოტოვება', navigation: 'ნავიგაცია', finish: 'დასრულება', result: 'შედეგი', score: 'თქვენი ქულა:', restart: 'თავიდან დაწყება', review: 'პასუხების დეტალური განხილვა', attention: 'ყურადღება',
-		confirmQuit: 'ნამდვილად გსურთ ტესტის შეწყვეტა?', timeExpired: 'დრო ამოიწურა! ტესტი დასრულებულია.', passed: 'გილოცავთ, თქვენ ჩააბარეთ!', failed: 'სამწუხაროდ, ვერ გადალახეთ ბარიერი.', pointCorrect: '+1 ქულა (სწორი)', pointSkipped: '0 ქულა (გამოტოვებული)', pointIncorrect: '0 ქულა (არასწორი)', noAnswer: 'შეკითხვაზე პასუხი არ გაეცა', unansweredTitle: 'გამოტოვებული კითხვები', unansweredStart: 'თქვენ გაქვთ', unansweredEnd: 'გამოტოვებული კითხვა.\n\nტესტის დასასრულებლად აუცილებელია ყველა მათგანზე პასუხის გაცემა.', returnToQuestions: 'კითხვებზე დაბრუნება', finishTitle: 'ტესტის დასრულება', finishMessage: 'დარწმუნებული ხართ, რომ გსურთ ტესტის დასრულება და შედეგების ნახვა?', cancel: 'გაუქმება',
+		title: 'სიმულაციური გამოცდა',
+		introStart: 'ტესტირება შედგება',
+		introMiddle: 'კითხვისგან, რომელიც შემთხვევითობის პრინციპით აირჩევა',
+		introEnd: '-კითხვიანი ბაზიდან. გამოცდის ჩასაბარებლად საჭიროა მინიმუმ',
+		correctAnswers: 'სწორი პასუხი.',
+		minutes: 'წუთი',
+		threshold: 'ბარიერი',
+		start: 'დაწყება',
+		timeLeft: 'დარჩენილი დრო',
+		answered: 'გაცემული:',
+		unanswered: 'დარჩენილი:',
+		previous: 'წინა კითხვაზე დაბრუნება',
+		question: 'კითხვა',
+		loading: 'იტვირთება...',
+		next: 'შემდეგი',
+		navigation: 'ნავიგაცია',
+		finish: 'დასრულება',
+		result: 'შედეგი',
+		score: 'თქვენი ქულა:',
+		restart: 'თავიდან დაწყება',
+		review: 'პასუხების დეტალური განხილვა',
+		attention: 'ყურადღება',
 	}
 	: {
-		title: 'Practice Exam', introStart: 'The test contains', introMiddle: 'questions selected at random from a bank of', introEnd: 'questions. You need at least', correctAnswers: 'correct answers to pass.', minutes: 'minutes', threshold: 'required to pass', start: 'Start', timeLeft: 'Time remaining', answered: 'Answered:', unanswered: 'Unanswered:', previous: 'Go to previous question', question: 'Question', loading: 'Loading...', next: 'Next', skip: 'Skip', navigation: 'Navigation', finish: 'Finish', result: 'Result', score: 'Your score:', restart: 'Start again', review: 'Detailed answer review', attention: 'Attention',
-		confirmQuit: 'Are you sure you want to leave the test?', timeExpired: 'Time is up. The test is over.', passed: 'Congratulations, you passed!', failed: 'Unfortunately, you did not reach the passing score.', pointCorrect: '+1 point (correct)', pointSkipped: '0 points (unanswered)', pointIncorrect: '0 points (incorrect)', noAnswer: 'No answer was provided', unansweredTitle: 'Unanswered questions', unansweredStart: 'You have', unansweredEnd: 'unanswered question(s).\n\nYou must answer all questions before you can finish the test.', returnToQuestions: 'Return to questions', finishTitle: 'Finish the test', finishMessage: 'Are you sure you want to finish the test and view your results?', cancel: 'Cancel',
+		title: 'Practice Exam',
+		introStart: 'The test contains',
+		introMiddle: 'questions selected at random from a bank of',
+		introEnd: 'questions. You need at least',
+		correctAnswers: 'correct answers to pass.',
+		minutes: 'minutes',
+		threshold: 'required to pass',
+		start: 'Start',
+		timeLeft: 'Time remaining',
+		answered: 'Answered:',
+		unanswered: 'Unanswered:',
+		previous: 'Go to previous question',
+		question: 'Question',
+		loading: 'Loading...',
+		next: 'Next',
+		navigation: 'Navigation',
+		finish: 'Finish',
+		result: 'Result',
+		score: 'Your score:',
+		restart: 'Start again',
+		review: 'Detailed answer review',
+		attention: 'Attention',
 	};
 
 const questions = locale === 'ka'
@@ -32,33 +72,34 @@ const questions = locale === 'ka'
 		};
 	});
 
-// Only the question fields needed by the client-side simulator are serialized.
-const serializedQuestions = JSON.stringify(questions);
+const totalBankCount = questions.length;
+const serializedQuestions = JSON.stringify(questions).replace(/</g, '\\u003c');
 ---
 
-<div class="mx-auto w-full max-w-shell px-5 py-10 sm:px-8 sm:py-12 lg:px-10 lg:py-14" id="exam-app" data-questions={serializedQuestions} data-locale={locale}>
-	
+<div class="mx-auto w-full max-w-shell px-5 py-10 sm:px-8 sm:py-12 lg:px-10 lg:py-14" id="exam-app" data-locale={locale}>
+	<script id="exam-questions-data" type="application/json" set:html={serializedQuestions} />
+
 	<!-- STATE 1: START SCREEN -->
 	<div id="start-screen" class="flex flex-col items-center text-center">
-		<div class="mb-8 w-full max-w-4xl rounded-2xl border border-white/10 bg-blue-900/10 p-8 shadow-lg md:p-12">
+		<div class="mb-8 w-full max-w-4xl rounded-2xl border border-white/10 bg-night-panel p-8 shadow-lg md:p-12">
 			<svg class="mx-auto mb-6 size-16 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><path d="M16 13H8"></path><path d="M16 17H8"></path><path d="M10 9H8"></path></svg>
-			<h3 class="mb-4 text-2xl font-bold text-white md:text-3xl lg:text-4xl">{text.title}</h3>
-			<p class="mb-8 text-base leading-relaxed text-white/80 md:text-lg lg:text-xl max-w-2xl mx-auto">
-				{text.introStart} <strong>30</strong> {text.introMiddle} <strong>206</strong> {text.introEnd} <strong>27</strong> {text.correctAnswers}
+			<h2 class="mb-4 text-2xl font-bold text-white md:text-3xl lg:text-4xl">{text.title}</h2>
+			<p class="mx-auto mb-8 max-w-2xl text-base leading-relaxed text-white/80 md:text-lg lg:text-xl">
+				{text.introStart} <strong>30</strong> {text.introMiddle} <strong>{totalBankCount}</strong> {text.introEnd} <strong>27</strong> {text.correctAnswers}
 			</p>
-			
+
 			<div class="mb-10 flex flex-wrap justify-center gap-4 text-sm sm:text-base">
-				<div class="flex items-center gap-2 rounded-lg bg-night-panel px-5 py-2.5 text-white/90 shadow-sm border border-white/10">
+				<div class="flex items-center gap-2 rounded-lg border border-white/10 bg-night px-5 py-2.5 text-white/90 shadow-sm">
 					<svg class="size-5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
 					30 {text.minutes}
 				</div>
-				<div class="flex items-center gap-2 rounded-lg bg-night-panel px-5 py-2.5 text-white/90 shadow-sm border border-white/10">
-					<svg class="size-5 text-green-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+				<div class="flex items-center gap-2 rounded-lg border border-white/10 bg-night px-5 py-2.5 text-white/90 shadow-sm">
+					<svg class="size-5 text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
 					27 {text.threshold}
 				</div>
 			</div>
 
-			<button id="btn-start" class="inline-flex items-center justify-center rounded-xl bg-accent px-8 py-3.5 text-base font-bold text-white shadow-lg transition-all hover:bg-accent/90 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer">
+			<button type="button" id="btn-start" class="inline-flex cursor-pointer items-center justify-center rounded-xl bg-accent px-8 py-3.5 text-base font-bold text-ink shadow-lg transition-all hover:-translate-y-0.5 hover:bg-accent-strong active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
 				{text.start}
 			</button>
 		</div>
@@ -69,62 +110,62 @@ const serializedQuestions = JSON.stringify(questions);
 		<!-- Header / Timer & Stats -->
 		<div class="mb-6 flex flex-col items-center justify-between gap-4 rounded-xl border border-white/10 bg-night-panel p-4 sm:flex-row lg:mb-8 lg:p-6">
 			<div class="flex items-center gap-3">
-				<div class="flex size-10 items-center justify-center rounded-lg bg-blue-900/30 text-accent">
-					<svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+				<div class="flex size-10 items-center justify-center rounded-lg bg-accent/15 text-accent">
+					<svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
 				</div>
 				<div>
 					<div class="text-xs text-white/60">{text.timeLeft}</div>
-					<div id="timer-display" class="text-xl font-bold tracking-wider text-white">30:00</div>
+					<div id="timer-display" class="text-xl font-bold tracking-wider tabular-nums text-white" aria-live="off">30:00</div>
 				</div>
 			</div>
-			
-			<div class="flex flex-wrap items-center justify-center gap-4 text-sm sm:gap-6">
+
+			<div class="flex flex-wrap items-center justify-center gap-4 text-sm sm:gap-6" aria-live="polite">
 				<div class="flex items-center gap-2">
-					<span class="size-2.5 rounded-full bg-accent shadow-[0_0_8px_rgba(59,130,246,0.5)]"></span>
-					<span class="text-white/60">{text.answered} <strong id="stat-answered" class="text-white">0</strong></span>
+					<span class="size-2.5 rounded-full bg-accent shadow-[0_0_8px_rgba(2,165,246,0.5)]" aria-hidden="true"></span>
+					<span class="text-white/65">{text.answered} <strong id="stat-answered" class="text-white">0</strong></span>
 				</div>
 				<div class="flex items-center gap-2">
-					<span class="size-2.5 rounded-full bg-white/20"></span>
-					<span class="text-white/60">{text.unanswered} <strong id="stat-unanswered" class="text-white">30</strong></span>
+					<span class="size-2.5 rounded-full bg-white/20" aria-hidden="true"></span>
+					<span class="text-white/65">{text.unanswered} <strong id="stat-unanswered" class="text-white">30</strong></span>
 				</div>
 			</div>
 		</div>
 
 		<div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
 			<!-- Main Question Area -->
-			<div class="lg:col-span-2 h-full">
-				<div class="flex h-full flex-col rounded-2xl border border-white/10 bg-blue-900/10 p-4 shadow-lg sm:p-6 lg:p-8">
+			<div class="h-full lg:col-span-2">
+				<div class="flex h-full flex-col rounded-2xl border border-white/10 bg-night-panel p-4 shadow-lg sm:p-6 lg:p-8">
 					<div class="flex-grow">
 						<div class="mb-5 grid grid-cols-[2.5rem_1fr_2.5rem] items-center border-b border-white/10 pb-4">
-							<button id="btn-prev" title={text.previous} class="group col-start-1 row-start-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-white transition-colors hover:bg-white/10 cursor-pointer disabled:cursor-not-allowed sm:size-10">
-								<svg class="size-4 transition-transform group-hover:-translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+							<button type="button" id="btn-prev" aria-label={text.previous} title={text.previous} class="group col-start-1 row-start-1 flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-white/10 bg-white/5 text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed sm:size-10">
+								<svg class="size-4 transition-transform group-hover:-translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
 							</button>
-							<div class="col-start-2 row-start-1 text-center text-xs font-bold text-accent uppercase tracking-wider whitespace-nowrap sm:text-sm">{text.question} <span id="current-q-num">1</span> / 30</div>
+							<div class="col-start-2 row-start-1 whitespace-nowrap text-center text-xs font-bold uppercase tracking-wider text-accent sm:text-sm">{text.question} <span id="current-q-num">1</span> / 30</div>
 						</div>
-						
-						<h4 id="question-text" class="mb-6 text-lg font-bold text-white sm:text-xl leading-relaxed">
+
+						<h3 id="question-text" class="mb-6 text-lg font-bold leading-relaxed text-white sm:text-xl">
 							{text.loading}
-						</h4>
-						<div id="options-container" class="grid gap-3 sm:gap-4">
+						</h3>
+						<div id="options-container" class="grid gap-3 sm:gap-4" role="radiogroup" aria-labelledby="question-text">
 							<!-- Options injected here -->
 						</div>
 					</div>
-					<button id="btn-next" class="group mt-6 flex items-center gap-1 self-center rounded-lg bg-accent px-3 py-2 text-xs font-bold text-white shadow-lg transition-all hover:bg-accent/90 hover:shadow-accent/20 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed sm:gap-2 sm:px-5 sm:text-sm">
+					<button type="button" id="btn-next" class="group mt-6 flex cursor-pointer items-center gap-1 self-center rounded-lg bg-accent px-4 py-2.5 text-xs font-bold text-ink shadow-lg transition-all hover:bg-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50 sm:gap-2 sm:px-5 sm:text-sm">
 						<span id="btn-next-text">{text.next}</span>
-						<svg class="size-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+						<svg class="size-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
 					</button>
 				</div>
 			</div>
 
 			<!-- Right Sidebar: Nav Grid -->
-			<div class="lg:col-span-1 h-full">
+			<div class="h-full lg:col-span-1">
 				<div class="flex h-full flex-col rounded-2xl border border-white/10 bg-night-panel p-5 shadow-lg">
-					<h5 class="mb-5 text-center text-sm font-bold text-white/80 uppercase tracking-wider">{text.navigation}</h5>
+					<h4 class="mb-5 text-center text-sm font-bold uppercase tracking-wider text-white/80">{text.navigation}</h4>
 					<div id="nav-grid" class="mb-6 grid grid-cols-5 gap-2 sm:gap-3">
 						<!-- Grid items injected here -->
 					</div>
-					
-					<button id="btn-finish" class="mt-auto w-full rounded-xl bg-fire px-4 py-4 text-sm font-bold text-white shadow-lg transition-transform hover:-translate-y-0.5 hover:bg-fire/90 cursor-pointer">
+
+					<button type="button" id="btn-finish" class="mt-auto w-full cursor-pointer rounded-xl bg-fire px-4 py-4 text-sm font-extrabold text-ink shadow-lg transition-transform hover:-translate-y-0.5 hover:bg-fire-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fire">
 						{text.finish}
 					</button>
 				</div>
@@ -133,48 +174,47 @@ const serializedQuestions = JSON.stringify(questions);
 	</div>
 
 	<!-- STATE 3: RESULTS SCREEN -->
-	<div id="results-screen" class="hidden">
+	<div id="results-screen" class="hidden" aria-live="polite">
 		<div class="mb-8 rounded-2xl border border-white/10 bg-night-panel p-8 text-center shadow-lg">
-			<div id="result-icon" class="mx-auto mb-4 flex size-20 items-center justify-center rounded-full bg-blue-900/30">
+			<div id="result-icon" class="mx-auto mb-4 flex size-20 items-center justify-center rounded-full bg-accent/15">
 				<!-- Injected by JS -->
 			</div>
-			<h3 id="result-title" class="mb-2 text-2xl font-bold text-white md:text-3xl">{text.result}</h3>
+			<h2 id="result-title" class="mb-2 text-2xl font-bold text-white md:text-3xl">{text.result}</h2>
 			<p id="result-score" class="mb-6 text-xl text-white/80">{text.score} <strong>0 / 30</strong></p>
-			<button id="btn-restart" class="group inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-8 py-3.5 text-base font-bold text-white shadow-lg transition-all hover:bg-accent/90 hover:-translate-y-0.5 hover:shadow-accent/20">
+			<button type="button" id="btn-restart" class="group inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-accent px-8 py-3.5 text-base font-bold text-ink shadow-lg transition-all hover:-translate-y-0.5 hover:bg-accent-strong focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
 				<svg class="size-5 transition-transform group-hover:-rotate-90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
 				{text.restart}
 			</button>
 		</div>
-		
-		<h4 class="mb-6 text-xl font-bold text-white">{text.review}</h4>
+
+		<h3 class="mb-6 text-xl font-bold text-white">{text.review}</h3>
 		<div id="review-container" class="space-y-6">
 			<!-- Review items injected here -->
 		</div>
 	</div>
-	<!-- Custom Modal -->
-	<div id="custom-modal" class="compat-glass-night fixed inset-0 z-50 hidden flex-col items-center justify-center bg-black/80 backdrop-blur-sm p-4 opacity-0 transition-opacity duration-300">
-		<div class="w-full max-w-md rounded-2xl border border-white/10 bg-night-panel p-6 shadow-2xl transform scale-95 transition-transform duration-300">
-			<div class="mb-4 flex items-center gap-3">
-				<div id="modal-icon" class="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent/20 text-accent">
-					<svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
-				</div>
-				<h4 id="modal-title" class="text-lg font-bold text-white">{text.attention}</h4>
+
+	<!-- Semantic Dialog Modal -->
+	<dialog id="custom-modal" aria-labelledby="modal-title" class="m-auto w-[min(28rem,calc(100vw-2rem))] rounded-2xl border border-white/10 bg-night-panel p-6 text-white shadow-2xl backdrop:bg-black/80 backdrop:backdrop-blur-sm">
+		<div class="mb-4 flex items-center gap-3">
+			<div id="modal-icon" class="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent/20 text-accent">
+				<svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
 			</div>
-			<p id="modal-message" class="mb-8 text-base text-white/80 leading-relaxed whitespace-pre-wrap"></p>
-			<div id="modal-actions" class="flex flex-wrap items-center justify-end gap-3">
-				<!-- Buttons injected here -->
-			</div>
+			<h4 id="modal-title" class="text-lg font-bold text-white">{text.attention}</h4>
 		</div>
-	</div>
+		<p id="modal-message" class="mb-8 whitespace-pre-wrap text-base leading-relaxed text-white/80"></p>
+		<div id="modal-actions" class="flex flex-wrap items-center justify-end gap-3">
+			<!-- Buttons injected here -->
+		</div>
+	</dialog>
 
 </div>
+
 <script>
 	type ExamOption = { text: string; isCorrect: boolean };
 	type ExamQuestion = { id: number; question: string; options: ExamOption[] };
 	type ModalButton = { text: string; className: string; onClick?: () => void };
 
-	// Encapsulate everything to avoid global scope pollution
-	(function() {
+	(function () {
 		const getElement = <T extends HTMLElement>(id: string): T => {
 			const element = document.getElementById(id);
 			if (!element) throw new Error(`Missing exam element: ${id}`);
@@ -182,24 +222,24 @@ const serializedQuestions = JSON.stringify(questions);
 		};
 
 		const examApp = getElement<HTMLDivElement>('exam-app');
+		const dataScript = getElement<HTMLScriptElement>('exam-questions-data');
 		const isEnglish = examApp.dataset.locale === 'en';
 		const t = (ka: string, en: string): string => isEnglish ? en : ka;
-		const allQuestions = JSON.parse(examApp.getAttribute('data-questions') ?? '[]') as ExamQuestion[];
-		
-		let questions: ExamQuestion[] = [];
-		let userAnswers: Partial<Record<number, number>> = {}; // key: index (0-29), value: optionIndex
-		let currentQ = 0;
-		let timeLeft = 30 * 60; 
-		let timerInterval: number | undefined;
-		let isFinished = false;
+		const allQuestions = JSON.parse(dataScript.textContent ?? '[]') as ExamQuestion[];
 
-		// Elements
+		let questions: ExamQuestion[] = [];
+		let userAnswers: Partial<Record<number, number>> = {};
+		let currentQ = 0;
+		let timeLeft = 30 * 60;
+		let timerInterval: number | undefined;
+		let isFinished = true;
+
 		const screens = {
 			start: getElement<HTMLDivElement>('start-screen'),
 			test: getElement<HTMLDivElement>('test-screen'),
-			results: getElement<HTMLDivElement>('results-screen')
+			results: getElement<HTMLDivElement>('results-screen'),
 		};
-		
+
 		const elTimer = getElement<HTMLElement>('timer-display');
 		const elStatAnswered = getElement<HTMLElement>('stat-answered');
 		const elStatUnanswered = getElement<HTMLElement>('stat-unanswered');
@@ -208,7 +248,7 @@ const serializedQuestions = JSON.stringify(questions);
 		const elOptions = getElement<HTMLDivElement>('options-container');
 		const elNavGrid = getElement<HTMLDivElement>('nav-grid');
 		const elReview = getElement<HTMLDivElement>('review-container');
-		
+
 		const btnStart = getElement<HTMLButtonElement>('btn-start');
 		const btnFinish = getElement<HTMLButtonElement>('btn-finish');
 		const btnRestart = getElement<HTMLButtonElement>('btn-restart');
@@ -216,49 +256,73 @@ const serializedQuestions = JSON.stringify(questions);
 		const btnNext = getElement<HTMLButtonElement>('btn-next');
 		const btnNextText = getElement<HTMLElement>('btn-next-text');
 
-		// Modal System
-		const customModal = getElement<HTMLDivElement>('custom-modal');
-		const modalContent = customModal.querySelector<HTMLDivElement>('div');
-		if (!modalContent) throw new Error('Missing exam modal content');
+		const customModal = getElement<HTMLDialogElement>('custom-modal');
 		const modalTitle = getElement<HTMLElement>('modal-title');
 		const modalMessage = getElement<HTMLElement>('modal-message');
 		const modalActions = getElement<HTMLDivElement>('modal-actions');
 
+		const hasNativeDialog = typeof customModal.showModal === 'function' && typeof customModal.close === 'function';
+
+		function closeModal(): void {
+			if (hasNativeDialog && customModal.open) {
+				customModal.close();
+			} else {
+				customModal.removeAttribute('open');
+			}
+		}
+
 		function showModal(title: string, message: string, buttons: ModalButton[]): void {
 			modalTitle.textContent = title;
-			modalMessage.innerHTML = message;
-			modalActions.innerHTML = '';
-			
-			buttons.forEach(btn => {
+			modalMessage.textContent = message;
+			modalActions.replaceChildren();
+
+			buttons.forEach((btn) => {
 				const button = document.createElement('button');
+				button.type = 'button';
 				button.className = btn.className;
 				button.textContent = btn.text;
-				button.onclick = () => {
-					hideModal();
-					if (btn.onClick) btn.onClick();
-				};
+				button.addEventListener('click', () => {
+					closeModal();
+					btn.onClick?.();
+				});
 				modalActions.appendChild(button);
 			});
 
-			customModal.classList.remove('hidden');
-			customModal.classList.add('flex');
-			// small delay for transition
-			setTimeout(() => {
-				customModal.classList.remove('opacity-0');
-				modalContent?.classList.remove('scale-95');
-			}, 10);
+			if (hasNativeDialog) {
+				if (!customModal.open) customModal.showModal();
+			} else {
+				customModal.setAttribute('open', '');
+			}
 		}
 
-		function hideModal(): void {
-			customModal.classList.add('opacity-0');
-				modalContent?.classList.add('scale-95');
-			setTimeout(() => {
-				customModal.classList.add('hidden');
-				customModal.classList.remove('flex');
-			}, 300); // matches transition duration
+		customModal.addEventListener('click', (event) => {
+			if (event.target === customModal) closeModal();
+		});
+
+		const handleBeforeUnload = (event: BeforeUnloadEvent): void => {
+			if (!isFinished) {
+				event.preventDefault();
+			}
+		};
+		window.addEventListener('beforeunload', handleBeforeUnload);
+
+		function createIconSvg(pathD: string, className: string): SVGSVGElement {
+			const ns = 'http://www.w3.org/2000/svg';
+			const svg = document.createElementNS(ns, 'svg');
+			svg.setAttribute('class', className);
+			svg.setAttribute('viewBox', '0 0 24 24');
+			svg.setAttribute('fill', 'none');
+			svg.setAttribute('stroke', 'currentColor');
+			svg.setAttribute('stroke-width', '2.5');
+			svg.setAttribute('stroke-linecap', 'round');
+			svg.setAttribute('stroke-linejoin', 'round');
+			svg.setAttribute('aria-hidden', 'true');
+			const path = document.createElementNS(ns, 'path');
+			path.setAttribute('d', pathD);
+			svg.appendChild(path);
+			return svg;
 		}
 
-		// Helpers
 		function shuffleArray<T>(array: T[]): T[] {
 			const arr = [...array];
 			for (let i = arr.length - 1; i > 0; i--) {
@@ -286,36 +350,30 @@ const serializedQuestions = JSON.stringify(questions);
 			}
 		}
 
-		// Core Logic
 		function startTest(): void {
 			if (!allQuestions || allQuestions.length === 0) return;
-			
-			// Shuffle 206 questions and pick 30
+
 			const shuffled = shuffleArray(allQuestions);
-			questions = shuffled.slice(0, 30).map(q => {
-				return {
-					...q,
-					// Shuffle options for each question to prevent memorization
-					options: shuffleArray(q.options)
-				};
-			});
-			
-			// Reset state
+			questions = shuffled.slice(0, 30).map((q) => ({
+				...q,
+				options: shuffleArray(q.options),
+			}));
+
 			userAnswers = {};
 			currentQ = 0;
 			timeLeft = 30 * 60;
 			isFinished = false;
 
-			// UI
 			screens.start.classList.add('hidden');
+			screens.results.classList.add('hidden');
 			screens.test.classList.remove('hidden');
-			
+
 			buildNavGrid();
 			renderQuestion(currentQ);
 			updateStats();
-			
-			// Timer
-			clearInterval(timerInterval);
+			scrollToElement(screens.test);
+
+			window.clearInterval(timerInterval);
 			elTimer.classList.remove('text-danger', 'animate-pulse');
 			elTimer.textContent = formatTime(timeLeft);
 			timerInterval = window.setInterval(() => {
@@ -329,20 +387,16 @@ const serializedQuestions = JSON.stringify(questions);
 					finishTest(true);
 				}
 			}, 1000);
-
-			// Prevent accidental reload
-			window.onbeforeunload = function() {
-				if (!isFinished) return t('ნამდვილად გსურთ ტესტის შეწყვეტა?', 'Are you sure you want to leave the test?');
-			};
 		}
 
 		function buildNavGrid(): void {
-			elNavGrid.innerHTML = '';
+			elNavGrid.replaceChildren();
 			for (let i = 0; i < 30; i++) {
 				const btn = document.createElement('button');
-				btn.className = `flex size-10 items-center justify-center rounded-lg text-sm font-bold transition-all border border-white/10 bg-white/5 text-white/60 hover:bg-white/10`;
+				btn.type = 'button';
 				btn.textContent = String(i + 1);
-				btn.onclick = () => renderQuestion(i);
+				btn.setAttribute('aria-label', `${t('კითხვა', 'Question')} ${i + 1}`);
+				btn.addEventListener('click', () => renderQuestion(i));
 				elNavGrid.appendChild(btn);
 			}
 			updateNavGridState();
@@ -351,70 +405,86 @@ const serializedQuestions = JSON.stringify(questions);
 		function updateNavGridState(): void {
 			const btns = elNavGrid.children;
 			for (let i = 0; i < 30; i++) {
-				const btn = btns[i] as HTMLButtonElement;
-				// Base reset
-				btn.className = `flex w-full aspect-square items-center justify-center rounded-lg text-base font-bold transition-all border cursor-pointer`;
-				
+				const btn = btns[i] as HTMLButtonElement | undefined;
+				if (!btn) continue;
+				btn.className = 'flex aspect-square w-full cursor-pointer items-center justify-center rounded-lg border text-base font-bold transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
+
 				if (userAnswers[i] !== undefined) {
-					// Answered
-					btn.classList.add('bg-accent', 'border-accent', 'text-white');
+					btn.classList.add('bg-accent', 'border-accent', 'text-ink');
 				} else {
-					// Unanswered
-					btn.classList.add('bg-white/5', 'border-white/10', 'text-white/60', 'hover:bg-white/10');
+					btn.classList.add('bg-white/5', 'border-white/10', 'text-white/70', 'hover:bg-white/10');
 				}
 
 				if (i === currentQ) {
 					btn.classList.add('ring-2', 'ring-white', 'ring-offset-2', 'ring-offset-night');
+					btn.setAttribute('aria-current', 'step');
+				} else {
+					btn.removeAttribute('aria-current');
 				}
 			}
 		}
 
-		function renderQuestion(index: number): void {
+		function renderQuestion(index: number, focusOptionIndex?: number): void {
 			if (isFinished) return;
 			currentQ = index;
 			const q = questions[currentQ];
 			if (!q) return;
-			
+
 			elQNum.textContent = String(currentQ + 1);
 			elQText.textContent = q.question;
-			
-			elOptions.innerHTML = '';
-			
+			elOptions.replaceChildren();
+
 			const hasAnswered = userAnswers[currentQ] !== undefined;
 
 			q.options.forEach((opt, optIdx) => {
-				const div = document.createElement('div');
-				
-				const isSelected = hasAnswered && userAnswers[currentQ] === optIdx;
-				
-				// Styling based on selection status (all clickable until finished)
-				div.className = `flex items-center gap-3 sm:gap-4 rounded-xl border p-4 transition-colors cursor-pointer select-none`;
-				
-				if (isSelected) {
-					div.classList.add('border-accent', 'bg-accent/20', 'text-white');
-				} else {
-					div.classList.add('border-white/10', 'bg-white/5', 'text-white/80', 'hover:bg-white/10', 'hover:border-white/20');
-				}
-				
-				div.onclick = () => selectOption(optIdx);
+				const btn = document.createElement('button');
+				btn.type = 'button';
+				btn.setAttribute('role', 'radio');
 
-				// Radio dot visual
-				const radioContainer = document.createElement('div');
-				radioContainer.className = `flex size-5 shrink-0 items-center justify-center rounded-full border border-white/30 transition-colors`;
+				const isSelected = hasAnswered && userAnswers[currentQ] === optIdx;
+				btn.setAttribute('aria-checked', String(isSelected));
+				btn.className = 'flex w-full cursor-pointer items-center gap-3 rounded-xl border p-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:gap-4';
+
+				if (isSelected) {
+					btn.classList.add('border-accent', 'bg-accent/20', 'text-white');
+				} else {
+					btn.classList.add('border-white/10', 'bg-white/5', 'text-white/85', 'hover:border-white/20', 'hover:bg-white/10');
+				}
+
+				btn.addEventListener('click', () => selectOption(optIdx));
+				btn.addEventListener('keydown', (event) => {
+					if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
+						event.preventDefault();
+						const nextIdx = (optIdx + 1) % q.options.length;
+						selectOption(nextIdx, nextIdx);
+					} else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
+						event.preventDefault();
+						const prevIdx = (optIdx - 1 + q.options.length) % q.options.length;
+						selectOption(prevIdx, prevIdx);
+					}
+				});
+
+				const radioContainer = document.createElement('span');
+				radioContainer.className = 'flex size-5 shrink-0 items-center justify-center rounded-full border border-white/30 transition-colors';
+				radioContainer.setAttribute('aria-hidden', 'true');
 				if (isSelected) {
 					radioContainer.classList.add('border-accent', 'bg-accent');
-					const dot = document.createElement('div');
-					dot.className = 'size-2 rounded-full bg-white';
+					const dot = document.createElement('span');
+					dot.className = 'size-2 rounded-full bg-ink';
 					radioContainer.appendChild(dot);
 				}
-				
+
 				const textSpan = document.createElement('span');
-				textSpan.className = 'text-sm sm:text-base leading-relaxed';
+				textSpan.className = 'text-sm leading-relaxed sm:text-base';
 				textSpan.textContent = opt.text;
 
-				div.appendChild(radioContainer);
-				div.appendChild(textSpan);
-				elOptions.appendChild(div);
+				btn.appendChild(radioContainer);
+				btn.appendChild(textSpan);
+				elOptions.appendChild(btn);
+
+				if (focusOptionIndex === optIdx) {
+					btn.focus();
+				}
 			});
 
 			updateNavGridState();
@@ -422,24 +492,11 @@ const serializedQuestions = JSON.stringify(questions);
 		}
 
 		function updateControls(): void {
-			if (currentQ === 0) {
-				btnPrev.style.display = 'none';
-			} else {
-				btnPrev.style.display = 'flex';
-			}
+			btnPrev.style.display = currentQ === 0 ? 'none' : 'flex';
+			btnNext.style.display = currentQ === 29 ? 'none' : 'flex';
 
-			if (currentQ === 29) {
-				btnNext.style.display = 'none';
-			} else {
-				btnNext.style.display = 'flex';
-			}
-			
 			const hasAnswered = userAnswers[currentQ] !== undefined;
-			if (hasAnswered) {
-				btnNextText.textContent = t('შემდეგი', 'Next');
-			} else {
-				btnNextText.textContent = t('გამოტოვება', 'Skip');
-			}
+			btnNextText.textContent = hasAnswered ? t('შემდეგი', 'Next') : t('გამოტოვება', 'Skip');
 		}
 
 		function updateStats(): void {
@@ -449,32 +506,27 @@ const serializedQuestions = JSON.stringify(questions);
 			elStatUnanswered.textContent = String(unanswered);
 		}
 
-		function selectOption(optIdx: number): void {
+		function selectOption(optIdx: number, focusIdx?: number): void {
 			if (isFinished) return;
-
 			userAnswers[currentQ] = optIdx;
 			updateStats();
-			
-			// Re-render just this question to reflect the new selection
-			renderQuestion(currentQ);
+			renderQuestion(currentQ, focusIdx);
 		}
 
 		function finishTest(isTimeUp = false): void {
 			if (isFinished) return;
 			isFinished = true;
-			clearInterval(timerInterval);
-			window.onbeforeunload = null;
+			window.clearInterval(timerInterval);
+			closeModal();
 
-			// Calculate score
 			let score = 0;
 			questions.forEach((q, idx) => {
 				const ansIdx = userAnswers[idx];
-				if (ansIdx !== undefined && q.options[ansIdx].isCorrect) {
+				if (ansIdx !== undefined && q.options[ansIdx]?.isCorrect) {
 					score++;
 				}
 			});
 
-			// Show Results
 			screens.test.classList.add('hidden');
 			screens.results.classList.remove('hidden');
 			scrollToElement(screens.results);
@@ -484,50 +536,55 @@ const serializedQuestions = JSON.stringify(questions);
 
 		function renderResultsScreen(score: number, isTimeUp: boolean): void {
 			const passed = score >= 27;
-			
+
 			const iconContainer = getElement<HTMLDivElement>('result-icon');
 			const title = getElement<HTMLHeadingElement>('result-title');
 			const scoreText = getElement<HTMLElement>('result-score');
+
+			title.className = 'mb-2 text-2xl font-bold md:text-3xl';
+			iconContainer.replaceChildren();
 
 			if (isTimeUp) {
 				title.textContent = t('დრო ამოიწურა! ტესტი დასრულებულია.', 'Time is up. The test is over.');
 				title.classList.add('text-fire');
 				iconContainer.className = 'mx-auto mb-4 flex size-20 items-center justify-center rounded-full bg-fire/20 text-fire';
-				iconContainer.innerHTML = `<svg class="size-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>`;
+				iconContainer.appendChild(createIconSvg('M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 4v6l4 2', 'size-10'));
 			} else if (passed) {
-				iconContainer.className = 'mx-auto mb-4 flex size-20 items-center justify-center rounded-full bg-green-500/20 text-green-400';
-				iconContainer.innerHTML = `<svg class="size-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>`;
+				iconContainer.className = 'mx-auto mb-4 flex size-20 items-center justify-center rounded-full bg-success/20 text-success';
+				iconContainer.appendChild(createIconSvg('M20 6 9 17l-5-5', 'size-10'));
 				title.textContent = t('გილოცავთ, თქვენ ჩააბარეთ!', 'Congratulations, you passed!');
-				title.classList.add('text-green-400');
+				title.classList.add('text-success');
 			} else {
 				iconContainer.className = 'mx-auto mb-4 flex size-20 items-center justify-center rounded-full bg-danger/20 text-danger';
-				iconContainer.innerHTML = `<svg class="size-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>`;
+				iconContainer.appendChild(createIconSvg('M18 6 6 18M6 6l12 12', 'size-10'));
 				title.textContent = t('სამწუხაროდ, ვერ გადალახეთ ბარიერი.', 'Unfortunately, you did not reach the passing score.');
 				title.classList.add('text-danger');
 			}
-			
-			scoreText.innerHTML = `${t('თქვენი ქულა:', 'Your score:')} <strong>${score} / 30</strong>`;
 
-			// Render detailed review
-			elReview.innerHTML = '';
+			scoreText.replaceChildren(
+				document.createTextNode(`${t('თქვენი ქულა:', 'Your score:')} `),
+				Object.assign(document.createElement('strong'), { textContent: `${score} / 30` }),
+			);
+
+			elReview.replaceChildren();
 			questions.forEach((q, idx) => {
 				const ansIdx = userAnswers[idx];
-				const isCorrect = ansIdx !== undefined && q.options[ansIdx].isCorrect;
+				const isCorrect = ansIdx !== undefined && Boolean(q.options[ansIdx]?.isCorrect);
 				const isUnanswered = ansIdx === undefined;
 
 				const wrap = document.createElement('div');
-				wrap.className = 'rounded-xl border border-white/5 bg-white/5 p-5 text-left';
-				
+				wrap.className = 'rounded-xl border border-white/10 bg-night-panel p-5 text-left';
+
 				const header = document.createElement('div');
 				header.className = 'mb-3 flex items-start justify-between gap-4';
-				
+
 				const qTitle = document.createElement('div');
 				qTitle.className = 'font-bold text-white';
 				qTitle.textContent = `${idx + 1}. ${q.question}`;
-				
+
 				const badge = document.createElement('div');
 				if (isCorrect) {
-					badge.className = 'shrink-0 rounded bg-green-500/20 px-2.5 py-1 text-xs font-bold text-green-400';
+					badge.className = 'shrink-0 rounded bg-success/20 px-2.5 py-1 text-xs font-bold text-success';
 					badge.textContent = t('+1 ქულა (სწორი)', '+1 point (correct)');
 				} else if (isUnanswered) {
 					badge.className = 'shrink-0 rounded bg-fire/20 px-2.5 py-1 text-xs font-bold text-fire';
@@ -542,32 +599,40 @@ const serializedQuestions = JSON.stringify(questions);
 				wrap.appendChild(header);
 
 				const optionsList = document.createElement('div');
-				optionsList.className = 'grid gap-2 mt-4';
-				
+				optionsList.className = 'mt-4 grid gap-2';
+
 				q.options.forEach((opt, optIdx) => {
 					const optDiv = document.createElement('div');
 					optDiv.className = 'flex items-center gap-3 rounded-lg border px-3 py-2 text-sm';
-					
+
+					const optTextSpan = document.createElement('span');
+					optTextSpan.textContent = opt.text;
+
 					if (opt.isCorrect) {
-						optDiv.classList.add('border-green-500/30', 'bg-green-500/10', 'text-green-400');
-						optDiv.innerHTML = `<svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"></path></svg> <span>${opt.text}</span>`;
+						optDiv.classList.add('border-success/30', 'bg-success/10', 'text-success');
+						optDiv.appendChild(createIconSvg('M20 6 9 17l-5-5', 'size-4 shrink-0'));
 					} else if (ansIdx === optIdx) {
 						optDiv.classList.add('border-danger/30', 'bg-danger/10', 'text-danger');
-						optDiv.innerHTML = `<svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"></path></svg> <span>${opt.text}</span>`;
+						optDiv.appendChild(createIconSvg('M18 6 6 18M6 6l12 12', 'size-4 shrink-0'));
 					} else {
-						optDiv.classList.add('border-white/5', 'text-white/50');
-						optDiv.innerHTML = `<div class="size-4 shrink-0"></div> <span>${opt.text}</span>`;
+						optDiv.classList.add('border-white/5', 'text-white/60');
+						const spacer = document.createElement('span');
+						spacer.className = 'size-4 shrink-0';
+						spacer.setAttribute('aria-hidden', 'true');
+						optDiv.appendChild(spacer);
 					}
 
+					optDiv.appendChild(optTextSpan);
 					optionsList.appendChild(optDiv);
 				});
 
 				wrap.appendChild(optionsList);
-				
+
 				if (isUnanswered) {
 					const unMsg = document.createElement('div');
 					unMsg.className = 'mt-4 flex items-center gap-2 text-sm font-bold text-fire';
-					unMsg.innerHTML = `<svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg> ${t('შეკითხვაზე პასუხი არ გაეცა', 'No answer was provided')}`;
+					unMsg.appendChild(createIconSvg('M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z', 'size-4 shrink-0'));
+					unMsg.appendChild(document.createTextNode(t('შეკითხვაზე პასუხი არ გაეცა', 'No answer was provided')));
 					wrap.appendChild(unMsg);
 				}
 
@@ -575,27 +640,26 @@ const serializedQuestions = JSON.stringify(questions);
 			});
 		}
 
-		// Bind events
 		btnStart.addEventListener('click', startTest);
 		btnFinish.addEventListener('click', () => {
 			const unansweredList: number[] = [];
-			for(let i = 0; i < 30; i++) {
-				if(userAnswers[i] === undefined) unansweredList.push(i);
+			for (let i = 0; i < 30; i++) {
+				if (userAnswers[i] === undefined) unansweredList.push(i);
 			}
-			
+
 			if (unansweredList.length > 0) {
 				showModal(
 					t('გამოტოვებული კითხვები', 'Unanswered questions'),
-					`${t('თქვენ გაქვთ', 'You have')} <strong>${unansweredList.length}</strong> ${t('გამოტოვებული კითხვა.\n\nტესტის დასასრულებლად აუცილებელია ყველა მათგანზე პასუხის გაცემა.', 'unanswered question(s).\n\nYou must answer all questions before you can finish the test.')}`,
+					`${t('თქვენ გაქვთ', 'You have')} ${unansweredList.length} ${t('გამოტოვებული კითხვა.\n\nტესტის დასასრულებლად აუცილებელია ყველა მათგანზე პასუხის გაცემა.', 'unanswered question(s).\n\nYou must answer all questions before you can finish the test.')}`,
 					[{
 						text: t('კითხვებზე დაბრუნება', 'Return to questions'),
-						className: 'rounded-xl bg-accent px-5 py-2.5 text-sm font-bold text-white shadow-lg transition-all hover:bg-accent/90 hover:shadow-accent/20 cursor-pointer',
+						className: 'cursor-pointer rounded-xl bg-accent px-5 py-2.5 text-sm font-bold text-ink shadow-lg transition-all hover:bg-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
 						onClick: () => {
 							const firstUnanswered = unansweredList[0];
 							if (firstUnanswered !== undefined) renderQuestion(firstUnanswered);
 							scrollToElement(screens.test);
-						}
-					}]
+						},
+					}],
 				);
 				return;
 			}
@@ -606,29 +670,24 @@ const serializedQuestions = JSON.stringify(questions);
 				[
 					{
 						text: t('გაუქმება', 'Cancel'),
-						className: 'rounded-xl border border-white/10 bg-white/5 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-white/10 cursor-pointer',
-						onClick: () => {}
+						className: 'cursor-pointer rounded-xl border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
 					},
 					{
 						text: t('დასრულება', 'Finish'),
-						className: 'rounded-xl bg-fire px-5 py-2.5 text-sm font-bold text-white shadow-lg transition-all hover:-translate-y-0.5 hover:bg-fire/90 hover:shadow-fire/20 cursor-pointer',
-						onClick: () => {
-							finishTest(false);
-						}
-					}
-				]
+						className: 'cursor-pointer rounded-xl bg-fire px-5 py-2.5 text-sm font-extrabold text-ink shadow-lg transition-all hover:bg-fire-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fire',
+						onClick: () => finishTest(false),
+					},
+				],
 			);
 		});
-		btnRestart.addEventListener('click', () => {
-			window.location.reload();
-		});
+		btnRestart.addEventListener('click', startTest);
 		btnPrev.addEventListener('click', () => {
 			if (currentQ > 0) renderQuestion(currentQ - 1);
 		});
 		btnNext.addEventListener('click', () => {
 			if (currentQ >= 29) return;
-			let nextIndex = currentQ + 1;
-			
+			const nextIndex = currentQ + 1;
+
 			let foundUnanswered = -1;
 			for (let i = nextIndex; i <= 29; i++) {
 				if (userAnswers[i] === undefined) {
@@ -636,12 +695,8 @@ const serializedQuestions = JSON.stringify(questions);
 					break;
 				}
 			}
-			
-			if (foundUnanswered !== -1) {
-				renderQuestion(foundUnanswered);
-			} else {
-				renderQuestion(nextIndex);
-			}
+
+			renderQuestion(foundUnanswered !== -1 ? foundUnanswered : nextIndex);
 		});
 	})();
 </script>

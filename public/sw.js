@@ -1,5 +1,10 @@
-const CACHE_NAME = 'klimatmasteri-shell-v3';
+const CACHE_NAME = 'klimatmasteri-shell-v4';
 const APP_SHELL = ['/', '/en'];
+const NETWORK_ONLY_PATHS = ['/robots.txt', '/rss.xml', '/llms.txt', '/llms-full.txt', '/sw.js', '/site.webmanifest'];
+
+function shouldBypassCache(pathname) {
+	return NETWORK_ONLY_PATHS.includes(pathname) || pathname.startsWith('/sitemap');
+}
 
 async function cacheResponse(request, response) {
 	if (!response.ok) return;
@@ -18,7 +23,9 @@ function offlineResponse() {
 
 self.addEventListener('install', (event) => {
 	event.waitUntil(
-		caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)),
+		caches.open(CACHE_NAME)
+			.then((cache) => cache.addAll(APP_SHELL))
+			.catch(() => undefined),
 	);
 	self.skipWaiting();
 });
@@ -32,16 +39,19 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
 	const request = event.request;
-	if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+	if (request.method !== 'GET') return;
+
+	const url = new URL(request.url);
+	if (url.origin !== self.location.origin) return;
+	if (shouldBypassCache(url.pathname)) return;
 
 	if (request.mode === 'navigate') {
 		event.respondWith(
 			fetch(request).then((response) => {
-				void cacheResponse(request, response);
+				event.waitUntil(cacheResponse(request, response.clone()));
 				return response;
 			}).catch(async () => {
-				const requestPath = new URL(request.url).pathname;
-				const fallbackPath = requestPath === '/en' || requestPath.startsWith('/en/') ? '/en' : '/';
+				const fallbackPath = url.pathname === '/en' || url.pathname.startsWith('/en/') ? '/en' : '/';
 				return (await caches.match(request)) || (await caches.match(fallbackPath)) || offlineResponse();
 			}),
 		);
@@ -50,7 +60,7 @@ self.addEventListener('fetch', (event) => {
 
 	const networkRequest = fetch(request)
 		.then(async (response) => {
-			await cacheResponse(request, response);
+			await cacheResponse(request, response.clone());
 			return response;
 		})
 		.catch(() => null);
@@ -58,6 +68,7 @@ self.addEventListener('fetch', (event) => {
 	event.respondWith((async () => {
 		const cached = await caches.match(request).catch(() => undefined);
 		if (cached) {
+			event.waitUntil(networkRequest);
 			return cached;
 		}
 

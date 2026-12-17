@@ -53,6 +53,6 @@ const contactServices = isGeorgian
 		<div>
 			<GeorgiaContactMap locale={locale} />
 			<p class="georgian-caps mt-5 text-center text-base font-extrabold text-white sm:text-lg">{isGeorgian ? `მისამართი: ${businessInfo.address.display.ka}` : `Location: ${businessInfo.address.display.en}`}</p>
-			<p class="georgian-caps mt-5 text-center text-base font-extrabold text-accent sm:text-lg">{isGeorgian ? 'მომსახურება: თბილისი და მისი შემოგარენი' : 'Service area: Tbilisi and the surrounding area'}</p>
+			<p class="georgian-caps mt-5 text-center text-base font-extrabold text-accent sm:text-lg">{isGeorgian ? `მომსახურება: ${businessInfo.serviceArea.ka}` : `Service area: ${businessInfo.serviceArea.en}`}</p>
 		</div>
 	</section>

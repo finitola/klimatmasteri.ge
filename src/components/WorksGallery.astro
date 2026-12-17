@@ -94,8 +94,6 @@ const galleryStructuredData = {
 			<dialog
 				class="m-auto max-h-[calc(100dvh-2rem)] max-w-[calc(100vw-1rem)] overflow-visible bg-transparent p-0 text-white backdrop:bg-black/90 sm:max-w-[calc(100vw-3rem)]"
 				aria-label={text.gallery}
-				role="dialog"
-				aria-modal="true"
 				data-work-lightbox
 			>
 				<div class="relative grid max-h-[calc(100dvh-2rem)] min-h-32 max-w-6xl place-items-center">
@@ -170,18 +168,6 @@ const galleryStructuredData = {
 
 <script>
 	const gallery = document.querySelector<HTMLElement>('[data-works-gallery]');
-	const grid = gallery?.querySelector<HTMLElement>('[data-works-grid]');
-	if (grid) {
-		const cards = Array.from(grid.children);
-		for (let index = cards.length - 1; index > 0; index--) {
-			const swapIndex = Math.floor(Math.random() * (index + 1));
-			const currentCard = cards[index];
-			const swapCard = cards[swapIndex];
-			if (!currentCard || !swapCard) continue;
-			[cards[index], cards[swapIndex]] = [swapCard, currentCard];
-		}
-		grid.append(...cards);
-	}
 	const dialog = gallery?.querySelector<HTMLDialogElement>('[data-work-lightbox]');
 	const photoButtons = gallery ? Array.from(gallery.querySelectorAll<HTMLButtonElement>('[data-gallery-photo]')) : [];
 	const lightboxImage = dialog?.querySelector<HTMLImageElement>('[data-lightbox-image]');
@@ -195,14 +181,21 @@ const galleryStructuredData = {
 		let opener: HTMLButtonElement | null = null;
 		const hasNativeDialog = typeof dialog.showModal === 'function' && typeof dialog.close === 'function';
 
+		const resetLightboxImage = () => {
+			lightboxImage.removeAttribute('src');
+			lightboxImage.alt = '';
+		};
+
 		const closeDialog = () => {
 			if (hasNativeDialog) {
-				dialog.close();
+				if (dialog.open) dialog.close();
 				return;
 			}
 
 			dialog.removeAttribute('open');
+			dialog.removeAttribute('aria-modal');
 			dialog.removeAttribute('data-dialog-fallback-open');
+			resetLightboxImage();
 			opener?.focus();
 		};
 
@@ -210,7 +203,11 @@ const galleryStructuredData = {
 			activeIndex = (index + photoButtons.length) % photoButtons.length;
 			const photo = photoButtons[activeIndex];
 			if (!photo) return;
-			lightboxImage.src = photo.dataset.fullSrc ?? '';
+			const nextSrc = photo.dataset.fullSrc ?? '';
+			if (lightboxImage.getAttribute('src') !== nextSrc) {
+				lightboxImage.removeAttribute('src');
+				lightboxImage.src = nextSrc;
+			}
 			lightboxImage.alt = photo.dataset.photoAlt ?? '';
 			if (lightboxCaption) {
 				lightboxCaption.textContent = photo.dataset.photoCaption ?? '';
@@ -225,10 +222,15 @@ const galleryStructuredData = {
 				dialog.showModal();
 			} else {
 				dialog.setAttribute('open', '');
+				dialog.setAttribute('aria-modal', 'true');
 				dialog.setAttribute('data-dialog-fallback-open', '');
 				closeButton?.focus();
 			}
 		}));
+		dialog.addEventListener('close', () => {
+			resetLightboxImage();
+			opener?.focus();
+		});
 		closeButton?.addEventListener('click', closeDialog);
 		previousButton?.addEventListener('click', () => showPhoto(activeIndex - 1));
 		nextButton?.addEventListener('click', () => showPhoto(activeIndex + 1));

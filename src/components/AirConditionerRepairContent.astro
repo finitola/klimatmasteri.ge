@@ -1,7 +1,7 @@
 ---
 import ContentAccordion from './ContentAccordion.astro';
 
-const labels = { expand: 'ჩამოშალე', close: 'დახურვა' };
+const labels = { expand: 'ჩამოშალე', close: 'დახურე' };
 
 const h3 = 'georgian-caps mt-8 text-h4 font-bold text-white first:mt-0';
 const paragraph = 'mt-3';
@@ -23,7 +23,7 @@ const label = 'font-bold text-accent';
 					არის თუ არა სუფთა შიდა აგრეგატის ფილტრები და რადიატორი ( ჭუჭყიანი ფილტრი = <span class="text-danger">მაღალი წნევა, გაყინვა, ცუდი დაბერვა </span>).
 				</li>
 				<li>
-					<strong class={label}>რეჟიმი:</strong> სწორად აყენია პულტი? მაგალითად: ზაფხულში <span class="text-danger">გათბობის რეჟიმზე</span> ხომ არ არის ან პირიქით ზამთარში <span class="text-accent-soft">გაგრილების რეჟიმზე</span>. ძირითადად აქვს სამი რეჟიმი: "<span class="text-success">Auto</span>", "<span class="text-accent-soft">Cool</span>", "<span class="text-danger">Heat</span>", "<span class="text-white/55">Fan</span>", გამონაკლის შემთხვევაში ხუთი რეჟიმი - "<span class="text-success">Auto</span>", "<span class="text-accent-soft">Cool</span>", "<span class="text-danger">Heat</span>", "<span class="text-white/55">Fan</span>", "<span class="text-fire">Dry</span>", აუცილებლად გადაამოწიეთ რომელი რეჟიმია ჩართული. "<span class="text-success">Auto</span>" რეჟიმში სისტემა თავად წყვეტს გაათბოს თუ გააგრილოს, რაც ეფექტურობას უკარგავს და ხშირად მომხმარებელი ფიქრობს რომ დაზიანებულია სისტემა.
+					<strong class={label}>რეჟიმი:</strong> სწორად აყენია პულტი? მაგალითად: ზაფხულში <span class="text-danger">გათბობის რეჟიმზე</span> ხომ არ არის ან პირიქით ზამთარში <span class="text-accent-soft">გაგრილების რეჟიმზე</span>. ძირითადად აქვს ოთხი რეჟიმი: "<span class="text-success">Auto</span>", "<span class="text-accent-soft">Cool</span>", "<span class="text-danger">Heat</span>", "<span class="text-white/55">Fan</span>", გამონაკლის შემთხვევაში ხუთი რეჟიმი - "<span class="text-success">Auto</span>", "<span class="text-accent-soft">Cool</span>", "<span class="text-danger">Heat</span>", "<span class="text-white/55">Fan</span>", "<span class="text-fire">Dry</span>", აუცილებლად გადაამოწიეთ რომელი რეჟიმია ჩართული. "<span class="text-success">Auto</span>" რეჟიმში სისტემა თავად წყვეტს გაათბოს თუ გააგრილოს, რაც ეფექტურობას უკარგავს და ხშირად მომხმარებელი ფიქრობს რომ დაზიანებულია სისტემა.
 				</li>
 				<li>
 					<strong class={label}>კავშირების (Communication) შემოწმება :</strong>
@@ -93,7 +93,7 @@ const label = 'font-bold text-accent';
 				<li>
 					<span class={label}>On/Off კომპრესორი (Single Phase) </span>: გააჩნია 3 ტერმინალი: C (Common), R (Run), S (Start).
 					<br />
-					ხვიების შემოწმებისას ვზომავთ წინაღობას ტერმინალებს შორის - ფორმულა : <strong class="text-white">R(CS) = R(CR) + R(RS)</strong>, იზოლაცია არ უნდა იყოს დარღვეული ტერმინალებსა და კორპუსს შორის (წრედი არ უნდა შეიკრას).
+					ხვიების შემოწმებისას ვზომავთ წინაღობას ტერმინალებს შორის - ფორმულა : <strong class="text-white">R(RS) = R(CR) + R(CS)</strong>, იზოლაცია არ უნდა იყოს დარღვეული ტერმინალებსა და კორპუსს შორის (წრედი არ უნდა შეიკრას).
 					<br />
 					შევამოწმოთ გამშვები კონდესატორი (Capacitor), ტევადობა უნდა ემთხვეოდეს კონდესატორზე დატანილ ნომინალს (მაგ: 35µF ±5%), იზომება მიკროფარადებში (Microfarads - µF).
 				</li>

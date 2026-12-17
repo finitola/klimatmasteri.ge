@@ -1,14 +1,14 @@
-import { getPageUrl, pageLabels, pages, servicePageIds, SITE_URL, type Locale, type PageId } from './site';
-import { serviceDetails, type ServicePageId } from './service-details';
+import { SITE_URL } from './site';
 
 export const businessInfo = {
 	name: 'KlimatMasteri',
 	alternateName: 'კლიმატმასტერი',
 	industry: 'HVAC/R and air-conditioning services',
 	website: SITE_URL,
-	logoUrl: `${SITE_URL}/favicon.svg`,
+	logoUrl: `${SITE_URL}/android-chrome-512x512.png`,
 	telephone: '+995514128821',
 	displayPhone: '+995 514 12 88 21',
+	whatsappHref: 'https://wa.me/995514128821',
 	address: {
 		countryCode: 'GE',
 		locality: { ka: 'თბილისი', en: 'Tbilisi' },
@@ -49,36 +49,3 @@ export const businessInfo = {
 		'Confirmed accepted payment methods',
 	],
 } as const;
-
-export interface ServiceEntry {
-	pageId: ServicePageId;
-	name: string;
-	url: string;
-	description: string;
-}
-
-export function getServiceEntries(locale: Locale): ServiceEntry[] {
-	return servicePageIds.map((pageId) => ({
-		pageId: pageId as ServicePageId,
-		name: pageLabels[pageId][locale],
-		url: getPageUrl(locale, pageId),
-		description: serviceDetails[pageId as ServicePageId].description[locale],
-	}));
-}
-
-export interface ImportantPageEntry {
-	pageId: PageId;
-	name: string;
-	url: string;
-	description: string;
-}
-
-export function getImportantPages(locale: Locale): ImportantPageEntry[] {
-	const pageIds: PageId[] = ['home', 'services', 'about', 'contact', 'faq', 'works'];
-	return pageIds.map((pageId) => ({
-		pageId,
-		name: pageLabels[pageId][locale],
-		url: getPageUrl(locale, pageId),
-		description: pages[pageId].description[locale],
-	}));
-}

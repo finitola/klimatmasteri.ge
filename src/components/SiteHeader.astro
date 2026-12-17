@@ -22,7 +22,7 @@ const text = locale === 'ka'
 ---
 
 <div class="h-18 lg:h-22 w-full shrink-0" aria-hidden="true"></div>
-<header data-site-header style="--site-header-height: 4.5rem" class:list={[
+<header data-site-header class:list={[
 	'fixed top-0 inset-x-0 z-50 border-b',
 	'border-white/10 bg-night',
 ]}>
@@ -97,6 +97,16 @@ const text = locale === 'ka'
 		}
 	}
 
+	[data-site-header] {
+		--site-header-height: 4.5rem;
+	}
+
+	@media (min-width: 64rem) {
+		[data-site-header] {
+			--site-header-height: 5.5rem;
+		}
+	}
+
 	[data-site-header-inner] {
 		transition: min-height 180ms ease, padding 180ms ease;
 	}
@@ -106,6 +116,7 @@ const text = locale === 'ka'
 	}
 
 	[data-site-header][data-scrolled] {
+		--site-header-height: 3.75rem;
 		box-shadow: 0 8px 24px rgb(0 0 0 / 0.2);
 	}
 

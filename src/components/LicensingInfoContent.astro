@@ -1,23 +1,22 @@
 ---
 import type { Locale } from '../data/site';
+import licensingQuestions from '../data/licensing-questions.json';
 
 interface Props {
 	locale: Locale;
 }
 
 const { locale } = Astro.props;
-
-if (locale !== 'ka') {
-	return null; // English content not provided yet
-}
+const questionCount = licensingQuestions.length;
 ---
 
+{locale === 'ka' && (
 <div class="mx-auto w-full max-w-shell px-5 py-10 sm:px-8 sm:py-12 lg:px-10 lg:py-14">
 	<!-- Hero / Intro Card -->
-	<div class="mb-12 rounded-2xl border border-white/10 bg-blue-900/10 p-6 shadow-lg md:p-8">
-		<h3 class="mb-3 text-xl font-bold text-accent md:text-2xl">ზოგადი ინფორმაცია</h3>
+	<div class="mb-12 rounded-2xl border border-white/10 bg-night-panel p-6 shadow-lg md:p-8">
+		<h2 class="mb-3 text-xl font-bold text-accent md:text-2xl">ზოგადი ინფორმაცია</h2>
 		<p class="text-base leading-relaxed text-white/80 sm:text-lg">
-			აქ მოცემული ინფორმაცია აღებულია ტესტებიდან (206 კითხვა) და განკუთვნილია
+			აქ მოცემული ინფორმაცია აღებულია ტესტებიდან ({questionCount} კითხვა) და განკუთვნილია
 			ინფორმაციის მარტივად მოსაძიებლად და დასამახსოვრებლად.
 		</p>
 	</div>
@@ -51,10 +50,10 @@ if (locale !== 'ka') {
 					<table class="w-full min-w-[600px] text-left text-sm text-white/80">
 						<thead>
 							<tr class="bg-blue-900/30">
-								<th class="border-b border-white/20 p-4 font-semibold text-white">ჯგუფი</th>
-								<th class="border-b border-white/20 p-4 font-semibold text-white">განმარტება</th>
-								<th class="border-b border-white/20 p-4 font-semibold text-white">მაგალითები</th>
-								<th class="border-b border-white/20 p-4 font-semibold text-white">ODP (ოზონი)</th>
+								<th scope="col" class="border-b border-white/20 p-4 font-semibold text-white">ჯგუფი</th>
+								<th scope="col" class="border-b border-white/20 p-4 font-semibold text-white">განმარტება</th>
+								<th scope="col" class="border-b border-white/20 p-4 font-semibold text-white">მაგალითები</th>
+								<th scope="col" class="border-b border-white/20 p-4 font-semibold text-white">ODP (ოზონი)</th>
 							</tr>
 						</thead>
 						<tbody class="divide-y divide-white/10">
@@ -131,8 +130,8 @@ if (locale !== 'ka') {
 					<table class="w-full min-w-[600px] text-left text-sm text-white/80">
 						<thead>
 							<tr class="bg-blue-900/30">
-								<th class="border-b border-white/20 p-4 font-semibold text-white">დარღვევის ტიპი</th>
-								<th class="border-b border-white/20 p-4 font-semibold text-white">ჯარიმა (ლარი)</th>
+								<th scope="col" class="border-b border-white/20 p-4 font-semibold text-white">დარღვევის ტიპი</th>
+								<th scope="col" class="border-b border-white/20 p-4 font-semibold text-white">ჯარიმა (ლარი)</th>
 							</tr>
 						</thead>
 						<tbody class="divide-y divide-white/10">
@@ -179,8 +178,8 @@ if (locale !== 'ka') {
 					<table class="w-full min-w-[600px] text-left text-sm text-white/80">
 						<thead>
 							<tr class="bg-blue-900/30">
-								<th class="border-b border-white/20 p-4 font-semibold text-white">მოთხოვნა</th>
-								<th class="border-b border-white/20 p-4 font-semibold text-white">ვადა / სიხშირე</th>
+								<th scope="col" class="border-b border-white/20 p-4 font-semibold text-white">მოთხოვნა</th>
+								<th scope="col" class="border-b border-white/20 p-4 font-semibold text-white">ვადა / სიხშირე</th>
 							</tr>
 						</thead>
 						<tbody class="divide-y divide-white/10">
@@ -222,8 +221,8 @@ if (locale !== 'ka') {
 					<table class="w-full min-w-[600px] text-left text-sm text-white/80">
 						<thead>
 							<tr class="bg-blue-900/30">
-								<th class="border-b border-white/20 p-4 font-semibold text-white">მაცივარაგენტი</th>
-								<th class="border-b border-white/20 p-4 font-semibold text-white">პრაქტიკული ნორმა (კგ/მ³)</th>
+								<th scope="col" class="border-b border-white/20 p-4 font-semibold text-white">მაცივარაგენტი</th>
+								<th scope="col" class="border-b border-white/20 p-4 font-semibold text-white">პრაქტიკული ნორმა (კგ/მ³)</th>
 							</tr>
 						</thead>
 						<tbody class="divide-y divide-white/10">
@@ -272,3 +271,4 @@ if (locale !== 'ka') {
 		</div>
 	</div>
 </div>
+)}

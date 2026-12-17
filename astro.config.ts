@@ -24,16 +24,6 @@ export default defineConfig({
 			]
 		: [],
 	trailingSlash: 'never',
-	redirects: {
-		'/kondicioneris-servisebi': '/kondicioneris-servisi',
-		'/konsultacia-kondicioneris-xelosantan': '/kondicioneris-xelosani',
-		'/chven-shesakheb': '/chven-shesakheb-kondicioneris-khelosani-klimatmasteri',
-		'/kalkulatori': '/kondicioneris-xelosani-klimatmasteri-kalkulatorebi',
-		'/konfidencialurobis-politika': '/kondicioneris-xelosani-klimatmasteri-konfidencialurobis-politika',
-		'/momsakhurebis-pirobebi': '/kondicioneris-xelosani-klimatmasteri-momsakhurebis-pirobebi',
-		'/kondicioneris-garecxva-shida-da-gare-blokebis-sigrmiseuli-tsmenda': '/kondicioneris-gatsmenda-shida-da-gare-blokebis-sigrmiseuli-tsmenda',
-	},
-	
 	build: {
 		format: 'file',
 		inlineStylesheets: 'always',

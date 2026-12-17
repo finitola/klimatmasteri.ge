@@ -10,22 +10,22 @@ import ContentAccordion from './ContentAccordion.astro';
 			<div class="space-y-8">
 				<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
 					<div class="rounded-xl border-l-4 border-success bg-blue-900/20 p-5">
-						<span class="inline-block rounded bg-success px-2 py-1 text-sm font-bold text-white">A1</span>
-						<p class="mt-3 text-base font-bold text-white">არატოქსიკური, არადაალებადი</p>
+						<span class="inline-block rounded bg-success px-2 py-1 text-sm font-bold text-ink">A1</span>
+						<p class="mt-3 text-base font-bold text-white">არატოქსიკური, არააალებადი</p>
 						<p class="text-sm text-white/70">(ყველაზე უსაფრთხო)</p>
 					</div>
 					<div class="rounded-xl border-l-4 border-orange-500 bg-blue-900/20 p-5">
-						<span class="inline-block rounded bg-orange-500 px-2 py-1 text-sm font-bold text-white">A2L</span>
+						<span class="inline-block rounded bg-orange-500 px-2 py-1 text-sm font-bold text-ink">A2L</span>
 						<p class="mt-3 text-base font-bold text-white">არატოქსიკური, ძნელად აალებადი</p>
 						<p class="text-sm text-white/70">(დაბალი წვის სიჩქარე)</p>
 					</div>
 					<div class="rounded-xl border-l-4 border-danger bg-blue-900/20 p-5">
-						<span class="inline-block rounded bg-danger px-2 py-1 text-sm font-bold text-white">A3</span>
+						<span class="inline-block rounded bg-danger px-2 py-1 text-sm font-bold text-ink">A3</span>
 						<p class="mt-3 text-base font-bold text-white">არატოქსიკური, მაღალი აალებადობა</p>
 						<p class="text-sm text-white/70">(ფეთქებადი, მაგ: R600a, R290)</p>
 					</div>
 					<div class="rounded-xl border-l-4 border-info bg-blue-900/20 p-5">
-						<span class="inline-block rounded bg-info px-2 py-1 text-sm font-bold text-white">B1/B2L</span>
+						<span class="inline-block rounded bg-info px-2 py-1 text-sm font-bold text-ink">B1/B2L</span>
 						<p class="mt-3 text-base font-bold text-white">ტოქსიკური</p>
 					</div>
 				</div>
@@ -34,20 +34,20 @@ import ContentAccordion from './ContentAccordion.astro';
 
 				<div class="grid gap-8 sm:grid-cols-2">
 					<div>
-						<h5 class="text-lg font-bold text-white mb-4">ასოები (ტოქსიკურობა)</h5>
+						<h3 class="text-lg font-bold text-white mb-4">ასოები (ტოქსიკურობა)</h3>
 						<ul class="space-y-3 text-base leading-7 text-white/80">
 							<li class="flex items-start gap-3">
-								<span class="inline-block rounded bg-success px-2 py-0.5 text-xs font-bold text-white shrink-0 mt-1">A</span>
+								<span class="inline-block rounded bg-success px-2 py-0.5 text-xs font-bold text-ink shrink-0 mt-1">A</span>
 								<span><strong class="text-white">არატოქსიკური</strong> (უსაფრთხოა ადამიანისთვის).</span>
 							</li>
 							<li class="flex items-start gap-3">
-								<span class="inline-block rounded bg-info px-2 py-0.5 text-xs font-bold text-white shrink-0 mt-1">B</span>
+								<span class="inline-block rounded bg-info px-2 py-0.5 text-xs font-bold text-ink shrink-0 mt-1">B</span>
 								<span><strong class="text-white">ტოქსიკური</strong> (საშიშია სუნთქვისას, მაგ: ამიაკი).</span>
 							</li>
 						</ul>
 					</div>
 					<div>
-						<h5 class="text-lg font-bold text-danger mb-4">ციფრები (აალებადობა)</h5>
+						<h3 class="text-lg font-bold text-danger mb-4">ციფრები (აალებადობა)</h3>
 						<ul class="space-y-2 list-disc pl-5 text-base leading-7 text-white/80 marker:text-danger">
 							<li><strong class="text-white">1</strong> – არ იწვის (ყველაზე უსაფრთხო).</li>
 							<li><strong class="text-white">2L</strong> – ძნელად აალებადი (Low).</li>
@@ -63,7 +63,7 @@ import ContentAccordion from './ContentAccordion.astro';
 		<ContentAccordion index={2} title="ნარევების ტიპები: აზეოტროპული და ზეოტროპული" expandLabel="ჩამოშალე" closeLabel="დახურე">
 			<div class="grid gap-6 sm:grid-cols-2">
 				<div class="rounded-xl border border-white/20 bg-blue-900/20 p-6 flex flex-col">
-					<h5 class="text-xl font-bold text-accent mb-2">ზეოტროპული (Zeotropic)</h5>
+					<h3 class="text-xl font-bold text-accent mb-2">ზეოტროპული (Zeotropic)</h3>
 					<p class="text-sm text-white/70 mb-4 pb-4 border-b border-white/20 flex-shrink-0">ნარევის კომპონენტებს აქვთ დუღილის სხვადასხვა ტემპერატურა (სრიალი).</p>
 					<ul class="space-y-3 list-disc pl-5 text-base leading-7 text-white/80 marker:text-accent">
 						<li>ახასიათებს <strong class="text-white">"ტემპერატურული სრიალი" (Glide)</strong> - კომპონენტები არაერთდროულად დუღს.</li>
@@ -73,7 +73,7 @@ import ContentAccordion from './ContentAccordion.astro';
 					</ul>
 				</div>
 				<div class="rounded-xl border border-white/20 bg-blue-900/20 p-6 flex flex-col">
-					<h5 class="text-xl font-bold text-accent mb-2">აზეოტროპული (Azeotropic)</h5>
+					<h3 class="text-xl font-bold text-accent mb-2">აზეოტროპული (Azeotropic)</h3>
 					<p class="text-sm text-white/70 mb-4 pb-4 border-b border-white/20 flex-shrink-0">ნარევი იქცევა როგორც ერთი სუფთა ნივთიერება.</p>
 					<ul class="space-y-3 list-disc pl-5 text-base leading-7 text-white/80 marker:text-accent flex-1">
 						<li>დუღს მუდმივ ტემპერატურაზე (არ აქვს სრიალი/Glide).</li>
@@ -91,7 +91,7 @@ import ContentAccordion from './ContentAccordion.astro';
 		<ContentAccordion index={3} title="მნიშვნელოვანი ტექნიკური განმარტებები" expandLabel="ჩამოშალე" closeLabel="დახურე">
 			<div class="grid gap-6 sm:grid-cols-2">
 				<div class="rounded-xl border-l-4 border-white/30 bg-blue-900/20 p-6 flex flex-col">
-					<h5 class="text-lg font-bold text-white mb-2">ტემპერატურული სრიალი (Glide)</h5>
+					<h3 class="text-lg font-bold text-white mb-2">ტემპერატურული სრიალი (Glide)</h3>
 					<p class="text-sm text-white/80 mb-4">
 						ეს არის ტემპერატურული სხვაობა ნარევის დუღილის დაწყებასა (Bubble Point) და დასრულებას (Dew Point) შორის მუდმივი წნევის დროს.
 					</p>
@@ -101,7 +101,7 @@ import ContentAccordion from './ContentAccordion.astro';
 					</ul>
 				</div>
 				<div class="rounded-xl border-l-4 border-danger bg-blue-900/20 p-6 flex flex-col">
-					<h5 class="text-lg font-bold text-danger mb-2">კრიტიკული ტემპერატურა (Critical Temp)</h5>
+					<h3 class="text-lg font-bold text-danger mb-2">კრიტიკული ტემპერატურა (Critical Temp)</h3>
 					<p class="text-sm text-white/80 mb-4">
 						ეს არის ტემპერატურის ზღვარი, რომლის ზემოთაც ფრეონი <strong class="text-white">ვეღარ გათხევადდება</strong>, რაც არ უნდა მაღალი წნევით დავჭირხნოთ იგი.
 					</p>
@@ -198,7 +198,7 @@ import ContentAccordion from './ContentAccordion.astro';
 			</div>
 
 			<div class="rounded-xl border border-info bg-info/10 p-6">
-				<h4 class="text-lg font-bold text-info mb-3">კიგალის შესწორება (Kigali Amendment)</h4>
+				<h3 class="text-lg font-bold text-info mb-3">კიგალის შესწორება (Kigali Amendment)</h3>
 				<p class="text-base leading-7 text-white/90">
 					ეს არის <strong class="text-white">მონრეალის ოქმის </strong>დამატება, რომელიც მიღებულია <strong class="text-white">2016</strong> წელს. თავად მონრეალის ოქმი <strong class="text-white">1987</strong> წელს მიიღეს და მისი მიზანი იყო ქლორის შემცველი მაცივარაგენტების - <strong class="text-white">ქფნ (CFC)</strong> და <strong class="text-white">წქფნ(HCFC)</strong> ტიპის ფრეონების - ეტაპობრივი ამოღება, რადგან ისინი აზიანებდნენ <strong class="text-white">ოზონის შრეს</strong>. დამატება ავალდებულებს ქვეყნებს ეტაპობრივად შეამცირონ მაღალი GWP-ს მქონე <strong class="text-white">წფნ(HFC)</strong> ფრეონების (მაგალითად R-134a, R-410A) გამოყენება და გადაინაცვლონ ეკოლოგიურ <strong class="text-white">HFO</strong> ან ბუნებრივ მაცივარაგენტებზე.
 				</p>
@@ -211,14 +211,14 @@ import ContentAccordion from './ContentAccordion.astro';
 				<table class="w-full min-w-[600px] text-left text-sm text-white/80">
 					<thead class="bg-blue-900/20 text-xs uppercase text-white">
 						<tr>
-							<th class="px-4 py-3">მაცივარაგენტი (ფრეონი)</th>
-							<th class="px-4 py-3">ჯგუფი</th>
-							<th class="px-4 py-3">შემადგენლობა</th>
-							<th class="px-4 py-3">სრიალი (Glide)</th>
-							<th class="px-4 py-3">ზეთი (Oil)</th>
-							<th class="px-4 py-3">უსაფრთხოება / GWP</th>
-							<th class="px-4 py-3">გამოყენება</th>
-							<th class="px-4 py-3">ბალონის ფერი</th>
+							<th scope="col" class="px-4 py-3">მაცივარაგენტი (ფრეონი)</th>
+							<th scope="col" class="px-4 py-3">ჯგუფი</th>
+							<th scope="col" class="px-4 py-3">შემადგენლობა</th>
+							<th scope="col" class="px-4 py-3">სრიალი (Glide)</th>
+							<th scope="col" class="px-4 py-3">ზეთი (Oil)</th>
+							<th scope="col" class="px-4 py-3">უსაფრთხოება / GWP</th>
+							<th scope="col" class="px-4 py-3">გამოყენება</th>
+							<th scope="col" class="px-4 py-3">ბალონის ფერი</th>
 						</tr>
 					</thead>
 					<tbody class="divide-y divide-white/20">
@@ -343,19 +343,19 @@ import ContentAccordion from './ContentAccordion.astro';
 				<table class="w-full min-w-[600px] text-left text-sm text-white/80">
 					<thead class="text-xs uppercase text-white">
 						<tr>
-							<th rowspan="2" class="px-4 py-3 border-r border-white/20 align-middle bg-blue-900/40">ფრეონი</th>
-							<th colspan="2" class="px-4 py-3 text-center border-r border-white/20 bg-fire/10 text-fire">
+							<th scope="col" rowspan="2" class="px-4 py-3 border-r border-white/20 align-middle bg-blue-900/40">ფრეონი</th>
+							<th scope="colgroup" colspan="2" class="px-4 py-3 text-center border-r border-white/20 bg-fire/10 text-fire">
 								<span class="text-sm font-bold">ზაფხული / გაგრილება</span><br><span class="font-normal text-xs text-fire/70">(გარემო: +25°C ... +35°C)</span>
 							</th>
-							<th colspan="2" class="px-4 py-3 text-center bg-accent/10 text-accent">
+							<th scope="colgroup" colspan="2" class="px-4 py-3 text-center bg-accent/10 text-accent">
 								<span class="text-sm font-bold">ზამთარი / გათბობა</span><br><span class="font-normal text-xs text-accent/70">(გარემო: 0°C ... +7°C)</span>
 							</th>
 						</tr>
 						<tr class="border-b border-white/20">
-							<th class="px-4 py-2 border-r border-white/20 bg-fire/5 text-info">დაბალი <span class="font-normal text-info/70">(Suction)</span></th>
-							<th class="px-4 py-2 border-r border-white/20 bg-fire/5 text-danger">მაღალი <span class="font-normal text-danger/70">(Discharge)</span></th>
-							<th class="px-4 py-2 border-r border-white/20 bg-accent/5 text-info">დაბალი <span class="font-normal text-info/70">(Outdoor Coil)</span></th>
-							<th class="px-4 py-2 bg-accent/5 text-danger">მაღალი <span class="font-normal text-danger/70">(Indoor Coil)</span></th>
+							<th scope="col" class="px-4 py-2 border-r border-white/20 bg-fire/5 text-info">დაბალი <span class="font-normal text-info/70">(Suction)</span></th>
+							<th scope="col" class="px-4 py-2 border-r border-white/20 bg-fire/5 text-danger">მაღალი <span class="font-normal text-danger/70">(Discharge)</span></th>
+							<th scope="col" class="px-4 py-2 border-r border-white/20 bg-accent/5 text-info">დაბალი <span class="font-normal text-info/70">(Outdoor Coil)</span></th>
+							<th scope="col" class="px-4 py-2 bg-accent/5 text-danger">მაღალი <span class="font-normal text-danger/70">(Indoor Coil)</span></th>
 						</tr>
 					</thead>
 					<tbody class="divide-y divide-white/20">
@@ -461,9 +461,9 @@ import ContentAccordion from './ContentAccordion.astro';
 				<table class="w-full min-w-[600px] text-left text-sm text-white/80">
 					<thead class="bg-blue-900/20 text-xs uppercase text-white border-b border-white/20">
 						<tr>
-							<th class="px-4 py-3">ორიგინალი (ძველი)</th>
-							<th class="px-4 py-3">შემცვლელი (Retrofit)</th>
-							<th class="px-4 py-3">აუცილებელია თუ არა ზეთის შეცვლა?</th>
+							<th scope="col" class="px-4 py-3">ორიგინალი (ძველი)</th>
+							<th scope="col" class="px-4 py-3">შემცვლელი (Retrofit)</th>
+							<th scope="col" class="px-4 py-3">აუცილებელია თუ არა ზეთის შეცვლა?</th>
 						</tr>
 					</thead>
 					<tbody class="divide-y divide-white/20">
@@ -509,7 +509,7 @@ import ContentAccordion from './ContentAccordion.astro';
 
 				<div class="rounded-xl border border-orange-500 bg-orange-500/10 p-5 flex flex-col">
 					<div class="flex items-center gap-3 mb-2">
-						<span class="inline-block rounded bg-orange-500 px-2 py-0.5 text-xs font-bold text-white shrink-0">PAG</span>
+						<span class="inline-block rounded bg-orange-500 px-2 py-0.5 text-xs font-bold text-ink shrink-0">PAG</span>
 						<strong class="text-white">Polyalkylene Glycol (პოლიალკილენ გლიკოლი)</strong>
 					</div>
 					<p class="text-sm text-white/70">
@@ -519,7 +519,7 @@ import ContentAccordion from './ContentAccordion.astro';
 
 				<div class="rounded-xl border border-info bg-info/10 p-5 flex flex-col">
 					<div class="flex items-center gap-3 mb-2">
-						<span class="inline-block rounded bg-info px-2 py-0.5 text-xs font-bold text-white shrink-0">POE</span>
+						<span class="inline-block rounded bg-info px-2 py-0.5 text-xs font-bold text-ink shrink-0">POE</span>
 						<strong class="text-white">Polyolester (სინთეტიკური პოლიოლესტერი)</strong>
 					</div>
 					<p class="text-sm text-white/70 mb-3 flex-1">

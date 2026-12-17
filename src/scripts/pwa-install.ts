@@ -25,11 +25,29 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 	}, { once: true });
 }
 
+function hasShownPrompt(): boolean {
+	try {
+		return window.localStorage.getItem('pwa_prompt_shown') === 'true';
+	} catch {
+		return false;
+	}
+}
+
+function markPromptShown(): void {
+	try {
+		window.localStorage.setItem('pwa_prompt_shown', 'true');
+	} catch {
+		// Ignore storage restrictions in private or locked-down browsers.
+	}
+}
+
 function hideInstallOffer(): void {
 	if (!wrap) return;
 	window.clearTimeout(dismissTimer);
+	dismissTimer = 0;
 	offerExpired = true;
 	wrap.classList.add('hidden');
+	wrap.classList.remove('flex');
 }
 
 function showInstallOffer(): void {
@@ -40,12 +58,19 @@ function showInstallOffer(): void {
 	if (!isHomePage) return;
 
 	// 2. Only show ONCE per user
-	if (localStorage.getItem('pwa_prompt_shown')) return;
-	localStorage.setItem('pwa_prompt_shown', 'true');
+	if (hasShownPrompt()) return;
+	markPromptShown();
 
 	wrap.classList.remove('hidden');
+	wrap.classList.add('flex');
 	if (!dismissTimer) dismissTimer = window.setTimeout(hideInstallOffer, 5000);
 }
+
+window.addEventListener('keydown', (event) => {
+	if (event.key === 'Escape' && wrap && !wrap.classList.contains('hidden')) {
+		hideInstallOffer();
+	}
+});
 
 // THIS IS THE ONLY WAY IT SHOWS UP NOW:
 // The browser itself guarantees that it supports automatic installation
