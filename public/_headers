@@ -7,7 +7,10 @@
 /sw.js
   Cache-Control: no-cache
 
-/sitemap*.xml
+/sitemap-index.xml
+  Content-Type: application/xml; charset=utf-8
+
+/sitemap-0.xml
   Content-Type: application/xml; charset=utf-8
 
 /llms.txt
